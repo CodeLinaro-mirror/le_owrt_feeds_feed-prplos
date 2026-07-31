@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mod-fwi-swupdate
-PKG_VERSION:=v0.8.2
+PKG_VERSION:=dev_PPW-2151
 SHORT_DESCRIPTION:=FirmwareImage upgrade for prplOS
 
-PKG_SOURCE:=mod-fwi-swupdate-v0.8.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-fwi-swupdate/-/archive/v0.8.2
-PKG_HASH:=84cb4b7a03a318c700bc98b3c6c8c18c31981d3ae26139a7c60b4c3aa1428e99
-PKG_BUILD_DIR:=$(BUILD_DIR)/mod-fwi-swupdate-v0.8.2
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=dev_PPW-2151
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-fwi-swupdate.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
