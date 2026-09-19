@@ -1,0 +1,30 @@
+config PACKAGE_tr181-gps
+    tristate
+    select AMX_TR181_GPS
+
+if PACKAGE_tr181-gps
+
+menu "Select tr181-gps build options"
+    depends on PACKAGE_tr181-gps
+
+config AMX_TR181_GPS
+    bool "Build basic tr181-gps"
+    default y
+
+config AMX_TR181_GPS_ORDER
+    int "Startup order"
+    default 52
+
+config AMX_TR181_GPS_RUN_AS_USER
+    string "User"
+    default "tr181_app"
+    depends on AMX_TR181_GPS
+
+config AMX_TR181_GPS_RUN_AS_GROUP
+    string "Group"
+    default "tr181_app"
+    depends on AMX_TR181_GPS
+
+endmenu
+
+endif
