@@ -3,13 +3,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-dynamicdns
-PKG_VERSION:=v1.17.0
+PKG_VERSION:=v1.17.1
 SHORT_DESCRIPTION:=DynamicDNS plugin
 
-PKG_SOURCE:=tr181-dynamicdns-v1.17.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dynamicdns/-/archive/v1.17.0
-PKG_HASH:=b049e15d7d61c8c26d5c79380ffcc095b929473fcefd971af454a9fc063dd8a1
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dynamicdns-v1.17.0
+PKG_SOURCE:=tr181-dynamicdns-v1.17.1.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dynamicdns/-/archive/v1.17.1
+PKG_HASH:=39db9a504fd5abaf556fffbc0868d0a52d02c03e3422fc63f170787ffca1f0f8
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dynamicdns-v1.17.1
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
