@@ -3,13 +3,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-conntrack-query
-PKG_VERSION:=v0.9.0
+PKG_VERSION:=v0.10.0
 SHORT_DESCRIPTION:=tr181-conntrack-query interface plugin
 
-PKG_SOURCE:=tr181-conntrack-query-v0.9.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-conntrack-query/-/archive/v0.9.0
-PKG_HASH:=2ef733bbe93260e82a68ce4a184346b72cd99ae185d0c193e655ecff232fcb2c
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-conntrack-query-v0.9.0
+PKG_SOURCE:=tr181-conntrack-query-v0.10.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-conntrack-query/-/archive/v0.10.0
+PKG_HASH:=e34d3f7d8ecb815739a8ed29b63c6744adf5932634b03c8a65f726a2e80bee9b
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-conntrack-query-v0.10.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -46,6 +46,7 @@ define Package/$(PKG_NAME)
   DEPENDS += +libmnl
   DEPENDS += +kmod-nf-conntrack-netlink
   DEPENDS += +libnetfilter-conntrack
+  DEPENDS += +libnetlink-utils
   MENU:=1
 endef
 
