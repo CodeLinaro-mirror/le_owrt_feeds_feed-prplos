@@ -3,13 +3,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libnetlink-utils
-PKG_VERSION:=v0.4.0
+PKG_VERSION:=v0.7.0
 SHORT_DESCRIPTION:=Netlink utility library
 
-PKG_SOURCE:=libnetlink-utils-v0.4.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/libraries/libnetlink-utils/-/archive/v0.4.0
-PKG_HASH:=5e67622f2fcb1ca3a42027ff7887aa19b2d352774584fd167da90d956c7b50ec
-PKG_BUILD_DIR:=$(BUILD_DIR)/libnetlink-utils-v0.4.0
+PKG_SOURCE:=libnetlink-utils-v0.7.0.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/libraries/libnetlink-utils/-/archive/v0.7.0
+PKG_HASH:=51851266e69c29b13b1e96836d1d6fbb1f84f53c0f3581fae74f0343dd8071bb
+PKG_BUILD_DIR:=$(BUILD_DIR)/libnetlink-utils-v0.7.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
