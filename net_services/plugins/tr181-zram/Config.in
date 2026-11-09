@@ -18,18 +18,24 @@ config SAH_AMX_TR181_ZRAM_ORDER
 	help
 	  Must be after sysctl (11), whose vm.swappiness the plugin overrides.
 
-config SAH_AMX_TR181_ZRAM_KMOD_LZ4
-    bool "Install the LZ4 kernel module"
-    default y
+choice
+    prompt "Default ZRAM compression algorithm"
+    default SAH_AMX_TR181_ZRAM_DEF_COMP_LZ4
 	help
-	  LZ4 is the default of Swap.ZRAM.{i}.CompressionAlgorithm. Without the
-	  module, a device that uses LZ4 falls back to the kernel default.
+	  CompressionAlgorithm of new Swap.ZRAM instances. Only the kernel
+	  module of the chosen algorithm is installed with the plugin.
+	  LZ4: low CPU cost. ZSTD: best ratio, for memory-constrained devices.
 
-config SAH_AMX_TR181_ZRAM_KMOD_ZSTD
-    bool "Install the ZSTD kernel module"
-    default y
-	help
-	  Makes ZSTD available to Swap.ZRAM.{i}.CompressionAlgorithm.
+config SAH_AMX_TR181_ZRAM_DEF_COMP_LZ4
+    bool "LZ4"
+
+config SAH_AMX_TR181_ZRAM_DEF_COMP_ZSTD
+    bool "ZSTD"
+
+config SAH_AMX_TR181_ZRAM_DEF_COMP_KERNEL
+    bool "Kernel default (lzo-rle), no extra module"
+
+endchoice
 
 endmenu
 
