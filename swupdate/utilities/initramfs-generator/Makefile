@@ -2,12 +2,12 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=initramfs-generator
 
-PKG_VERSION:=v0.0.0
+PKG_VERSION:=v0.2.1
 SHORT_DESCRIPTION:=Provide tools to build a pivoting initramfs
 
-PKG_SOURCE:=initramfs-generator-v0.0.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/utilities/initramfs-generator/-/archive/v0.0.0
-PKG_HASH:=441facdf3274a7ef6df1a4028d310804188c1c77fe59911a51b58122db9b9e07
+PKG_SOURCE:=initramfs-generator-v0.2.1.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/utilities/initramfs-generator/-/archive/v0.2.1
+PKG_HASH:=1bf8c81dde1667d3048b8f0b5d59a72cf951ef1d7c8ad20660ddd270343bd246
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
