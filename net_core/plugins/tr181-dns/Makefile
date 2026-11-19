@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-dns
-PKG_VERSION:=v3.16.1
+PKG_VERSION:=dev-PPW-1499
 SHORT_DESCRIPTION:=dns plugin
 
-PKG_SOURCE:=tr181-dns-v3.16.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dns/-/archive/v3.16.1
-PKG_HASH:=fc65c02c29fd2db0c977744404508d9ae97880d7524e7b582ac999e670304403
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dns-v3.16.1
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=dev-PPW-1499
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dns.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -21,8 +22,8 @@ PKG_RELEASE:=1
 define SAHInit/Install
 	install -d $(1)/etc/rc.d/
 ifneq ($(CONFIG_PACKAGE_procd),y)
-	ln -sfr $(1)/etc/init.d/$(COMPONENT) $(1)/etc/rc.d/S$(CONFIG_SAH_AMX_TR181_DNS_START_ORDER)$(COMPONENT)
-	ln -sfr $(1)/etc/init.d/$(COMPONENT) $(1)/etc/rc.d/K$(CONFIG_SAH_AMX_TR181_DNS_STOP_ORDER)$(COMPONENT)
+	ln -sfr $(1)/etc/init.d/$(COMPONENT) $(1)/etc/rc.d/S$(CONFIG_SAH_AMX_TR181_DNS_ORDER)$(COMPONENT)
+	ln -sfr $(1)/etc/init.d/$(COMPONENT) $(1)/etc/rc.d/K$(CONFIG_SAH_AMX_TR181_DNS_ORDER)$(COMPONENT)
 endif
 endef
 
