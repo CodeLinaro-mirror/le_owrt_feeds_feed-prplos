@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr069-manager
-PKG_VERSION:=v1.51.2
+PKG_VERSION:=Fix-13682-reboot-commandkey-race
 SHORT_DESCRIPTION:=TR069 Manager
 
-PKG_SOURCE:=tr069-manager-v1.51.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr069-manager/-/archive/v1.51.2
-PKG_HASH:=ba378dd86b88de512270dcc256ff53d665c16e5057940ce3d83855cc6de2d71f
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr069-manager-v1.51.2
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=Fix-13682-reboot-commandkey-race
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr069-manager.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
