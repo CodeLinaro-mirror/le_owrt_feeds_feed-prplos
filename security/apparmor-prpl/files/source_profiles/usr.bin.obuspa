@@ -1,0 +1,39 @@
+abi <abi/3.0>,
+
+include <tunables/global>
+
+profile obuspa /usr/bin/obuspa flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+
+  /etc/ r,
+  /etc/obuspa.db rwk,
+  /etc/obuspa.db-journal rw,
+  /etc/ssl/certs/ r,
+  /etc/ssl/certs/ca-certificates.crt r,
+  /etc/ssl/modules.cnf.d/ r,
+  /etc/ssl/modules.cnf.d/legacy.cnf r,
+  /etc/ssl/openssl.cnf r,
+  /etc/ssl/modules.cnf.d/ r,
+  /etc/ssl/modules.cnf.d/** r,
+  /etc/config/obuspa_param_reset.txt r,
+  /etc/config/autocert/cpe.crt r,
+  /etc/softhsm2.conf r,
+  /etc/softhsm/tokens/ r,
+  /etc/softhsm/tokens/** rwk,
+  /proc/*/task/*/comm wr,
+  /tmp/etc/ssl/engines.cnf r,
+  /tmp/etc/ssl/providers.cnf r,
+  /tmp/resolv.conf r,
+  /tmp/run/usp/sockets/ w,
+  /tmp/run/usp/sockets/** w,
+  /tmp/run/usp/broker_agent_path w,
+  /tmp/run/usp/broker_controller_path w,
+  /tmp/usp_cli w,
+  /usr/share/ca-certificates/test/ca-certificate.crt r,
+}

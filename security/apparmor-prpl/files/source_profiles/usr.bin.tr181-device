@@ -1,0 +1,46 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-device
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-device /usr/bin/tr181-device flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability dac_override,
+  capability dac_read_search,
+  capability sys_boot,
+  capability setgid,
+  capability setuid,
+
+  /usr/bin/tr181-device mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-device/ r,
+  /etc/amx/tr181-device/extensions/ r,
+  /etc/amx/tr181-device/extensions/** r,
+  /etc/amx/tr181-device/** r,
+  /etc/config/tr181-device/ rw,
+  /etc/config/tr181-device/odl/ rw,
+  /etc/config/tr181-device/** rw,
+  /etc/group r,
+  /etc/passwd r,
+  /tmp/run/tr181-device.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/tr181-device/ r,
+  /usr/lib/amx/tr181-device/tr181-device.so mr,
+  /usr/lib/amx/tr181-device/modules/ r,
+  /usr/lib/amx/tr181-device/modules/** mr,
+}

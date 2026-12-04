@@ -1,0 +1,61 @@
+# vim:syntax=apparmor
+# AppArmor policy for ip-manager
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile ip-manager /usr/bin/ip-manager flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability dac_override,
+  capability chown,
+  capability setuid,
+  capability setgid,
+  capability net_admin,
+  capability net_raw,
+
+  ptrace (read),
+
+  /usr/bin/ip-manager mr,
+  /dev/console w,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/ip-manager/extensions/ r,
+  /etc/amx/ip-manager/extensions/ip-manager_usp.odl r,
+  /etc/amx/ip-manager/ r,
+  /etc/amx/ip-manager/** r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/config/ip-manager/ rw,
+  /etc/config/ip-manager/odl/ rw,
+  /etc/config/ip-manager/** rw,
+  /etc/group r,
+  /etc/passwd r,
+  /proc/sys/net/ipv6/conf/**/disable_ipv6 w,
+  /proc/sys/net/ipv4/neigh/**/base_reachable_time_ms w,
+  /proc/sys/net/ipv6/neigh/**/base_reachable_time_ms w,
+  /proc/sys/net/ipv6/conf/**/accept_ra_mtu r,
+  /proc/sys/net/ipv6/conf/**/mtu r,
+  /proc/sys/net/ipv6/conf/*/disable_ipv6 w,
+  /sys/devices/pci*/**/net/*/mtu r,
+  /sys/devices/virtual/**/mtu rw,
+  /sys/devices/platform/**/mtu rw,
+  /sys/devices/virtual/**/mtu rw,
+  /tmp/run/ip-manager.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/ip-manager/ r,
+  /usr/lib/amx/ip-manager/ip-manager.so mr,
+  /usr/lib/amx/ip-manager/modules r,
+  /usr/lib/amx/ip-manager/modules/** mr,
+}

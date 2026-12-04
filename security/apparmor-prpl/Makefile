@@ -205,8 +205,9 @@ define Package/apparmor-utils-prpl/install
 endef
 
 define Package/apparmor-profiles-prpl/install
-	mkdir -p $(1)/etc/apparmor.d/
+	mkdir -p $(1)/etc/apparmor.d/ $(1)/etc/apparmor.d/.source_profiles/
 	$(CP) ./files/etc/apparmor.d/* $(1)/etc/apparmor.d/
+	$(CP) ./files/source_profiles/* $(1)/etc/apparmor.d/.source_profiles/
 endef
 
 $(eval $(call BuildPackage,libapparmor-prpl))

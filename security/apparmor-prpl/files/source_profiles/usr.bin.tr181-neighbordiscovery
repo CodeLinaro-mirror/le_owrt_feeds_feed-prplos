@@ -1,0 +1,54 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-neighbordiscovery
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-neighbordiscovery /usr/bin/tr181-neighbordiscovery flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability net_admin,
+  capability net_raw,
+  capability dac_override,
+  capability setuid,
+  capability setgid,
+
+  /usr/bin/tr181-neighbordiscovery mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-neighbordiscovery/extensions/ r,
+  /etc/amx/tr181-neighbordiscovery/extensions/tr181-neighbordiscovery_usp.odl r,
+  /etc/amx/tr181-neighbordiscovery/ r,
+  /etc/amx/tr181-neighbordiscovery/** r,
+  /etc/config/tr181-neighbordiscovery/ rw,
+  /etc/config/tr181-neighbordiscovery/** rw,
+  /etc/group r,
+  /etc/passwd r,
+  /proc/sys/net/ipv6/conf/**/accept_ra rw,
+  /proc/sys/net/ipv6/conf/**/accept_ra_defrtr rw,
+  /proc/sys/net/ipv6/conf/**/autoconf rw,
+  /proc/sys/net/ipv6/conf/**/dad_transmits rw,
+  /proc/sys/net/ipv6/conf/**/forwarding rw,
+  /proc/sys/net/ipv6/conf/**/router_solicitation_interval r,
+  /proc/sys/net/ipv6/conf/**/router_solicitation_max_interval rw,
+  /proc/sys/net/ipv6/conf/**/router_solicitations rw,
+  /proc/sys/net/ipv6/neigh/**/retrans_time_ms r,
+  /tmp/run/tr181-neighbordiscovery.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/tr181-neighbordiscovery/ r,
+  /usr/lib/amx/tr181-neighbordiscovery/tr181-neighbordiscovery.so mr,
+}

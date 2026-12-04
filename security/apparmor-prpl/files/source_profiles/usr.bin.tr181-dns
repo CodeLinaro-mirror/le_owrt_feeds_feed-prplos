@@ -1,0 +1,75 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-dns
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-dns /usr/bin/tr181-dns flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability kill,
+  capability chown,
+  capability net_bind_service,
+  capability net_raw,
+  capability fowner,
+  capability dac_override,
+  capability setfcap,
+  capability setuid,
+  capability setgid,
+
+  /usr/bin/tr181-dns mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/mod-dns-unbound/mod-dns-unbound.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-dns/extensions/ r,
+  /etc/amx/tr181-dns/extensions/tr181-dns_methods.odl r,
+  /etc/amx/tr181-dns/extensions/tr181-dns_usp.odl r,
+  /etc/amx/tr181-dns/ r,
+  /etc/amx/tr181-dns/** r,
+  /etc/config/tr181-dns/ rw,
+  /etc/config/tr181-dns/odl/ rw,
+  /etc/config/tr181-dns/** rw,
+  /etc/group r,
+  /etc/passwd r,
+  /etc/seccomp/umdns.json r,
+  /etc/ssl/modules.cnf.d r,
+  /etc/ssl/modules.cnf.d/*.cnf r,
+  /etc/unbound/unbound.conf r,
+  /etc/umdns/ r,
+  /etc/umdns/* r,
+  /tmp/TZ r,
+  /tmp/etc/unbound/ rw,
+  /tmp/etc/unbound/* rw,
+  /tmp/etc/ssl/providers.cnf r,
+  /tmp/etc/ssl/engines.cnf r,
+  /tmp/run/tr181-dns.pid w,
+  /tmp/run/ubus/ubus.sock w,
+  /tmp/run/unbound.pid rw,
+  /tmp/run/umdns.pid w,
+  /tmp/resolv.conf rw,
+  /tmp/resolv.conf.d/resolv.conf.auto rw,
+  /etc/ssl/openssl.cnf r,
+  /etc/ssl/modules.cnf.d/ r,
+  /etc/ssl/modules.cnf.d/** r,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/sbin/unbound rix,
+  /usr/sbin/umdns rix,
+  /usr/lib/amx/tr181-dns/ r,
+  /usr/lib/amx/tr181-dns/tr181-dns.so mr,
+  /usr/lib/amx/tr181-dns/modules/ r,
+  /usr/lib/amx/tr181-dns/modules/** mr,
+  /usr/lib/libdns*.so* mr,
+}

@@ -1,0 +1,61 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-firewall
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-firewall /usr/bin/tr181-firewall flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+
+  capability dac_override,
+  capability chown,
+  capability setfcap,
+  capability setuid,
+  capability setgid,
+  capability net_raw,
+  capability net_admin,
+  capability net_raw,
+  capability sys_module,
+
+  network inet raw,
+  network inet6 raw,
+
+  /usr/bin/tr181-firewall mr,
+  /dev/console w,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_fw-host.odl r,
+  /etc/amx/modules/mod_fw-host_definition.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-firewall/ r,
+  /etc/amx/tr181-firewall/** r,
+  /etc/amx/tr181-firewall/extensions/ r,
+  /etc/amx/tr181-firewall/extensions/** r,
+  /etc/config/tr181-firewall/ rw,
+  /etc/config/tr181-firewall/odl/ rw,
+  /etc/config/tr181-firewall/** rw,
+  /etc/group r,
+  /etc/passwd r,
+  /proc/sys/net/netfilter/nf_conntrack_max r,
+  /proc/sys/net/netfilter/nf_conntrack_count r,
+  /tmp/run/tr181-firewall.pid w,
+  /tmp/run/xtables.lock rwk,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/tr181-firewall/ r,
+  /usr/lib/amx/tr181-firewall/tr181-firewall.so mr,
+  /usr/lib/amx/tr181-firewall/modules r,
+  /usr/lib/amx/tr181-firewall/modules/** mr,
+}

@@ -9,8 +9,11 @@ AA_STATUS=/usr/sbin/aa-status
 SECURITYFS=/sys/kernel/security
 SFS_MOUNTPOINT="${SECURITYFS}/apparmor"
 PARSER=/sbin/apparmor_parser
-PARSER_OPTS=
+PARSER_OPTS="-B"
 ADDITIONAL_PROFILE_DIR=
+AA_PROFILE_DIR="/etc/apparmor.d"
+AA_TEXT_PROFILE_DIR="${AA_PROFILE_DIR}/.source_profiles"
+AA_ABI_FILE="${AA_PROFILE_DIR}/abi/3.0"
 
 [ -d /etc/apparmor.d ] && PROFILE_DIRS=/etc/apparmor.d ||
 	log_write warning "Unable to find profiles: /etc/apparmor.d"
@@ -66,6 +69,19 @@ is_container_with_internal_policy() {
 	return 0
 }
 
+aa_parse_text_to_binary() {
+	[ -d "${AA_TEXT_PROFILE_DIR}" ] || return 0
+	for aa_profile in ${AA_TEXT_PROFILE_DIR}/*;do
+		aa_txt_profile=$(basename ${aa_profile})
+		$PARSER -Q --policy-features="${AA_ABI_FILE}" -o ${AA_PROFILE_DIR}/${aa_txt_profile} \
+			${aa_profile} > /dev/null 2>&1 || return 1
+	done
+
+	rm -rf ${AA_TEXT_PROFILE_DIR}
+
+	return 0
+}
+
 skip_profile() {
 
 	local profile="$1"
@@ -114,6 +130,11 @@ __parse_profiles_dir() {
 
 	[ -d "$profile_dir" ] || {
 		log_write warning "AppArmor profiles not found: $profile_dir"
+		return 1
+	}
+
+	aa_parse_text_to_binary || {
+		log_write warning "AppArmor binary profile parse on $profile_dir failed"
 		return 1
 	}
 
@@ -351,7 +372,7 @@ apparmor_list_profiles() {
 
 		for profile in "$profile_dir"/*; do
 			if skip_profile "$profile" && [ -f "$profile" ] ; then
-				LIST_ADD=$("$PARSER" -N "$profile" )
+				LIST_ADD=$("$PARSER" $PARSER_OPTS -N "$profile" )
 				[ "$?" -eq 0 ] && echo "$LIST_ADD"
 			fi
 		done

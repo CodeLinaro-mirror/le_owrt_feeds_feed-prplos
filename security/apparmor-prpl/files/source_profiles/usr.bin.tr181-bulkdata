@@ -1,0 +1,53 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-bulkdata
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-bulkdata /usr/bin/tr181-bulkdata flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability dac_override,
+  capability dac_read_search,
+  capability setuid,
+  capability setgid,
+
+  /usr/bin/tr181-bulkdata mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-bulkdata/extensions/ r,
+  /etc/amx/tr181-bulkdata/extensions/tr181-bulkdata_usp.odl r,
+  /etc/amx/tr181-bulkdata/ r,
+  /etc/amx/tr181-bulkdata/** r,
+  /etc/config/tr181-bulkdata/ rw,
+  /etc/config/tr181-bulkdata/odl/ rw,
+  /etc/config/tr181-bulkdata/** rw,
+  /etc/ssl/modules.cnf.d/ r,
+  /etc/ssl/modules.cnf.d/** r,
+  /etc/ssl/certs/ r,
+  /etc/ssl/certs/** r,
+  /etc/group r,
+  /etc/passwd r,
+  /etc/ssl/openssl.cnf r,
+  /etc/hosts r,
+  /tmp/resolv.conf r,
+  /tmp/run/tr181-bulkdata.pid w,
+  /tmp/etc/ssl/providers.cnf r,
+  /tmp/etc/ssl/engines.cnf r,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/tr181-bulkdata/ r,
+  /usr/lib/amx/tr181-bulkdata/tr181-bulkdata.so mr,
+}
