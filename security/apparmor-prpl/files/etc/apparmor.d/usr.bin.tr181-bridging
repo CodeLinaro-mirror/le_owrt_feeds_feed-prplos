@@ -8,7 +8,7 @@ include <tunables/global>
 
 # No template variables specified
 
-profile tr181-bridging /usr/bin/tr181-bridging flags=(attach_disconnected, complain) {
+profile tr181-bridging /usr/bin/tr181-bridging flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/apache2-common>
 
@@ -53,5 +53,4 @@ profile tr181-bridging /usr/bin/tr181-bridging flags=(attach_disconnected, compl
   /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
   /usr/bin/mods/usp/ r,
   /usr/bin/mods/usp/mod-amxb-usp.so mr,
-
 }

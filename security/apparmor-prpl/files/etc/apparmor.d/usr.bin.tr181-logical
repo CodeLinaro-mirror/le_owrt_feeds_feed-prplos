@@ -8,17 +8,31 @@ include <tunables/global>
 
 # No template variables specified
 
-profile tr181-logical /usr/bin/tr181-logical flags=(attach_disconnected, complain) {
+profile tr181-logical /usr/bin/tr181-logical flags=(attach_disconnected) {
   include <abstractions/base>
 
   /usr/bin/tr181-logical mr,
-
-  # No abstractions specified
-
-  # No policy groups specified
-
-  # No read paths specified
-
-  # No write paths specified
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-logical/extensions/ r,
+  /etc/amx/tr181-logical/extensions/mod-logical-api.odl r,
+  /etc/amx/tr181-logical/extensions/tr181-logical_usp.odl r,
+  /etc/amx/tr181-logical/mod-logical-api-dependencies.odl r,
+  /etc/amx/tr181-logical/mod-logical-api-lan.odl r,
+  /etc/amx/tr181-logical/mod-logical-api-subnet.odl r,
+  /etc/amx/tr181-logical/mod-logical-api-wan.odl r,
+  /etc/amx/tr181-logical/tr181-logical.odl r,
+  /etc/amx/tr181-logical/tr181-logical_definition.odl r,
+  /etc/config/tr181-logical/odl/ r,
+  /etc/config/tr181-logical/odl/tr181-logical.odl rw,
+  /etc/config/tr181-logical/odl/tr181-logical.odl.tmp rw,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
 }
-

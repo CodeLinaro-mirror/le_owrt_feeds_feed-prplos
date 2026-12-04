@@ -8,10 +8,14 @@ include <tunables/global>
 
 # No template variables specified
 
-profile ethernet-manager /usr/bin/ethernet-manager flags=(attach_disconnected, complain) {
+profile ethernet-manager /usr/bin/ethernet-manager flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
   include <abstractions/nameservice>
 
+  capability dac_override,
+  capability chown,
+  capability setuid,
+  capability setgid,
   capability net_admin,
 
   /usr/bin/ethernet-manager mr,
@@ -26,6 +30,10 @@ profile ethernet-manager /usr/bin/ethernet-manager flags=(attach_disconnected, c
   /etc/amx/ethernet-manager/ethernet-manager_vlantermination.odl r,
   /etc/amx/ethernet-manager/extensions/ r,
   /etc/amx/ethernet-manager/extensions/ethernet-manager_usp.odl r,
+  /etc/amx/ethernet-manager/ethernet-manager_caps.odl r,
+  /etc/amx/ethernet-manager/ethernet-manager_defaults/ r,
+  /etc/amx/ethernet-manager/ethernet-manager_defaults/*.odl, r
+  /etc/amx/ethernet-manager/ethernet-manager_wol.odl r,
   /etc/amx/global.d/ r,
   /etc/amx/global.d/01_global_variables.odl r,
   /etc/amx/modules/global_trace.odl r,
@@ -33,12 +41,15 @@ profile ethernet-manager /usr/bin/ethernet-manager flags=(attach_disconnected, c
   /etc/amx/modules/mod_pcm_svc.odl r,
   /etc/amx/modules/mod_sahtrace.odl r,
   /etc/amx/modules/usp/local-agent.odl r,
+  /etc/config/ethernet-manager/ w,
+  /etc/config/ethernet-manager/odl/ w,
+  /etc/config/ethernet-manager/pcm/ w,
+  /etc/config/ethernet-manager/pcm/ethernet-manager-*.json rw,
   /etc/config/ethernet-manager/odl/ethernet-manager.odl rw,
   /etc/config/ethernet-manager/odl/ethernet-manager.odl.tmp rw,
+  /tmp/run/ethernet-manager.pid w,
   /usr/bin/mods/amxb/ r,
   /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
   /usr/bin/mods/usp/ r,
   /usr/bin/mods/usp/mod-amxb-usp.so mr,
-
 }
-

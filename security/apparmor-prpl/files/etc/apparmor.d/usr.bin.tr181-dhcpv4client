@@ -2,7 +2,7 @@ abi <abi/3.0>,
 
 include <tunables/global>
 
-profile tr181-dhcpv4client /usr/bin/tr181-dhcpv4client flags=(attach_disconnected, complain) {
+profile tr181-dhcpv4client /usr/bin/tr181-dhcpv4client flags=(attach_disconnected) {
   include <abstractions/base>
   include <abstractions/nameservice>
 

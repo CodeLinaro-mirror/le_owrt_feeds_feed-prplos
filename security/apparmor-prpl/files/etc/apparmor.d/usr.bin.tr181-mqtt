@@ -8,17 +8,44 @@ include <tunables/global>
 
 # No template variables specified
 
-profile tr181-mqtt /usr/bin/tr181-mqtt flags=(attach_disconnected, complain) {
+profile tr181-mqtt /usr/bin/tr181-mqtt flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
 
+  capability chown,
+  capability dac_override,
+  capability setuid,
+  capability setgid,
+
   /usr/bin/tr181-mqtt mr,
-
-  # No abstractions specified
-
-  # No policy groups specified
-
-  # No read paths specified
-
-  # No write paths specified
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/tr181-mqtt/tr181-mqtt-storage-odl.odl r,
+  /etc/amx/tr181-mqtt/tr181-mqtt.odl r,
+  /etc/amx/tr181-mqtt/tr181-mqtt_upc.odl r,
+  /etc/amx/tr181-mqtt/tr181-mqtt_caps.odl r,
+  /etc/amx/tr181-mqtt/tr181-mqtt_definition.odl r,
+  /etc/amx/tr181-mqtt/tr181-mqtt_extra.odl r,
+  /etc/amx/tr181-mqtt/defaults/odl/ r,
+  /etc/amx/tr181-mqtt/defaults/odl/*.odl r,
+  /etc/config/tr181-mqtt/ w,
+  /etc/config/tr181-mqtt/odl/ rw,
+  /etc/config/tr181-mqtt/odl/tr181-mqtt.odl rw,
+  /etc/config/tr181-mqtt/odl/tr181-mqtt.odl.tmp rw,
+  /etc/config/tr181-mqtt/pcm/ w,
+  /etc/config/tr181-mqtt/pcm/tr181-mqtt-*.json rw,
+  /etc/passwd r,
+  /etc/group r,
+  /etc/ssl/openssl.cnf r,
+  /tmp/etc/ssl/providers.cnf r,
+  /tmp/etc/ssl/engines.cnf r,
+  /etc/ssl/modules.cnf.d/ r,
+  /etc/ssl/modules.cnf.d/legacy.cnf r,
+  /etc/ssl/modules.cnf.d/pkcs11.cnf r,
+  /tmp/run/mqtt/ w,
+  /tmp/run/tr181-mqtt.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
 }
-

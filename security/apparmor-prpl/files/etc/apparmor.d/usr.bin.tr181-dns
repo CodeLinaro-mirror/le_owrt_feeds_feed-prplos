@@ -8,7 +8,7 @@ include <tunables/global>
 
 # No template variables specified
 
-profile tr181-dns /usr/bin/tr181-dns flags=(attach_disconnected, complain) {
+profile tr181-dns /usr/bin/tr181-dns flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
 
   /usr/bin/tr181-dns mr,
@@ -41,10 +41,14 @@ profile tr181-dns /usr/bin/tr181-dns flags=(attach_disconnected, complain) {
   /etc/unbound/redirect.conf w,
   /etc/unbound/unbound.conf w,
   /etc/unbound/unbound.conf.new rw,
+  /tmp/etc/unbound/redirect.conf w,
+  /tmp/etc/unbound/unbound-br-lan.conf.new rw,
+  /tmp/etc/unbound/unbound-br-lan.conf w,
+  /tmp/etc/unbound/unbound-lo.conf.new rw,
+  /tmp/etc/unbound/unbound-lo.conf w,
+  /tmp/TZ r,
   /usr/bin/mods/amxb/ r,
   /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
   /usr/bin/mods/usp/ r,
   /usr/bin/mods/usp/mod-amxb-usp.so mr,
-
 }
-

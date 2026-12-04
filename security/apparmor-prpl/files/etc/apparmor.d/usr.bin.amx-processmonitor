@@ -8,17 +8,39 @@ include <tunables/global>
 
 # No template variables specified
 
-profile amx-processmonitor /usr/bin/amx-processmonitor flags=(attach_disconnected, complain) {
+profile amx-processmonitor /usr/bin/amx-processmonitor flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
 
+  capability dac_override,
+  capability chown,
+  capability setuid,
+  capability setgid,
+  capability kill,
+
   /usr/bin/amx-processmonitor mr,
-
-  # No abstractions specified
-
-  # No policy groups specified
-
-  # No read paths specified
-
-  # No write paths specified
+  /etc/amx/amx-processmonitor/amx-processmonitor.odl r,
+  /etc/amx/amx-processmonitor/amx-processmonitor_definition.odl r,
+  /etc/amx/amx-processmonitor/amx-processmonitor_caps.odl r,
+  /etc/amx/amx-processmonitor/amx-processmonitor_upc.odl r,
+  /etc/amx/amx-processmonitor/defaults.d/ r,
+  /etc/amx/amx-processmonitor/defaults.d/*.odl r,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/config/amx-processmonitor/odl/ rw,
+  /etc/config/amx-processmonitor/odl/amx-processmonitor.odl rw,
+  /etc/config/amx-processmonitor/odl/amx-processmonitor.odl.tmp rw,
+  /etc/config/amx-processmonitor/pcm/amx-processmonitor-*.json rw,
+  /etc/config/amx-processmonitor/pcm/ w,
+  /etc/config/amx-processmonitor/ w,
+  /etc/group r,
+  /etc/passwd r,
+  /proc/ r,
+  /proc/[0-9]*/comm r,
+  /tmp/run/amx-processmonitor.pid w,
+  /tmp/run/odhcpd.pid r,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
 }
-

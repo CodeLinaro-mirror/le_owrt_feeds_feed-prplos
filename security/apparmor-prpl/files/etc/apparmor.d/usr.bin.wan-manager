@@ -8,8 +8,13 @@ include <tunables/global>
 
 # No template variables specified
 
-profile wan-manager /usr/bin/wan-manager flags=(attach_disconnected, complain) {
+profile wan-manager /usr/bin/wan-manager flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
+
+  capability chown,
+  capability dac_override,
+  capability setuid,
+  capability setgid,
 
   /usr/bin/wan-manager mr,
   /etc/amx/global.d/ r,
@@ -29,13 +34,21 @@ profile wan-manager /usr/bin/wan-manager flags=(attach_disconnected, complain) {
   /etc/amx/wan-manager/wan-manager_WAN_definition.odl r,
   /etc/amx/wan-manager/wan-manager_definition.odl r,
   /etc/amx/wan-manager/wan-manager_upc.odl r,
-  /etc/config/wan-manager/odl/ r,
+  /etc/amx/wan-manager/defaults.d/*.odl r,
+  /etc/amx/wan-manager/defaults.d/ r,
+  /etc/amx/wan-manager/extensions/*.odl r,
+  /etc/amx/wan-manager/wan-manager_caps.odl r,
+  /etc/config/wan-manager/ w,
+  /etc/config/wan-manager/odl/ rw,
   /etc/config/wan-manager/odl/wan-manager.odl rw,
   /etc/config/wan-manager/odl/wan-manager.odl.tmp rw,
+  /etc/config/wan-manager/pcm/ w,
+  /etc/config/wan-manager/pcm/wan-manager*.json rw,
+  /etc/group r,
+  /etc/passwd r,
+  /tmp/run/wan-manager.pid w,
   /usr/bin/mods/amxb/ r,
   /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
   /usr/bin/mods/usp/ r,
   /usr/bin/mods/usp/mod-amxb-usp.so mr,
-
 }
-

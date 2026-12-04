@@ -8,7 +8,7 @@ include <tunables/global>
 
 # No template variables specified
 
-profile tr181-ppp /usr/bin/tr181-ppp flags=(attach_disconnected, complain) {
+profile tr181-ppp /usr/bin/tr181-ppp flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
 
   /usr/bin/tr181-ppp mr,
@@ -27,12 +27,18 @@ profile tr181-ppp /usr/bin/tr181-ppp flags=(attach_disconnected, complain) {
   /etc/amx/tr181-ppp/tr181-ppp-interface.odl r,
   /etc/amx/tr181-ppp/tr181-ppp.odl r,
   /etc/amx/tr181-ppp/tr181-ppp_definition.odl r,
+  /etc/amx/tr181-ppp/defaults.d/ r,
+  /etc/amx/tr181-ppp/defaults.d/*.odl r,
+  /etc/amx/tr181-ppp/tr181-ppp_upc.odl r,
+  /etc/config/tr181-ppp/ w,
+  /etc/config/tr181-ppp/odl/ w,
+  /etc/config/tr181-ppp/pcm/ w,
+  /etc/config/tr181-ppp/pcm/tr181-ppp*.json rw,
   /etc/config/tr181-ppp/odl/tr181-ppp.odl rw,
   /etc/config/tr181-ppp/odl/tr181-ppp.odl.tmp rw,
+  /tmp/run/tr181-ppp.pid w,
   /usr/bin/mods/amxb/ r,
   /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
   /usr/bin/mods/usp/ r,
   /usr/bin/mods/usp/mod-amxb-usp.so mr,
-
 }
-

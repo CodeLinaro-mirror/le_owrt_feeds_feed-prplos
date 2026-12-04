@@ -8,10 +8,15 @@ include <tunables/global>
 
 # No template variables specified
 
-profile tr181-firewall /usr/bin/tr181-firewall flags=(attach_disconnected, complain) {
+profile tr181-firewall /usr/bin/tr181-firewall flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
   include <abstractions/nameservice>
 
+  capability dac_override,
+  capability chown,
+  capability setuid,
+  capability setgid,
+  capability net_raw,
   capability net_admin,
   capability net_raw,
   capability sys_module,
@@ -61,17 +66,24 @@ profile tr181-firewall /usr/bin/tr181-firewall flags=(attach_disconnected, compl
   /etc/amx/tr181-firewall/tr181-firewall.odl r,
   /etc/amx/tr181-firewall/tr181-firewall_log.odl r,
   /etc/amx/tr181-firewall/tr181-firewall_netfilter.odl r,
+  /etc/amx/tr181-firewall/tr181-firewall_caps.odl r,
   /etc/amx/tr181-firewall/tr181-firewall_upc.odl r,
   /etc/amx/tr181-firewall/tr181-firewall_validators.odl r,
   /etc/amx/tr181-firewall/tr181-firewall_vars.odl r,
-  /etc/config/tr181-firewall/odl/ r,
+  /etc/amx/tr181-firewall/defaults.d/ r,
+  /etc/amx/tr181-firewall/defaults.d/*.odl r,
+  /etc/config/tr181-firewall/ w,
+  /etc/config/tr181-firewall/odl/ rw,
   /etc/config/tr181-firewall/odl/tr181-firewall.odl rw,
   /etc/config/tr181-firewall/odl/tr181-firewall.odl.tmp rw,
+  /etc/config/tr181-firewall/pcm/ w,
+  /etc/config/tr181-firewall/pcm/tr181-firewall-*.json rw,
   /proc/sys/net/netfilter/nf_conntrack_max r,
+  /proc/sys/net/netfilter/nf_conntrack_count r,
+  /tmp/run/tr181-firewall.pid w,
+  /tmp/run/xtables.lock rw,
   /usr/bin/mods/amxb/ r,
   /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
   /usr/bin/mods/usp/ r,
   /usr/bin/mods/usp/mod-amxb-usp.so mr,
-
 }
-

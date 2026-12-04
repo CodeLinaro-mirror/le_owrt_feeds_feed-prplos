@@ -8,9 +8,13 @@ include <tunables/global>
 
 # No template variables specified
 
-profile tr181-qos /usr/bin/tr181-qos flags=(attach_disconnected, complain) {
+profile tr181-qos /usr/bin/tr181-qos flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
 
+  capability chown,
+  capability dac_override,
+  capability setuid,
+  capability setgid,
   capability net_admin,
   capability net_raw,
 
@@ -26,6 +30,7 @@ profile tr181-qos /usr/bin/tr181-qos flags=(attach_disconnected, complain) {
   /etc/amx/modules/mod_sahtrace.odl r,
   /etc/amx/modules/usp/local-agent.odl r,
   /etc/amx/tr181-qos/extensions/ r,
+  /etc/amx/tr181-qos/tr181-qos_caps.odl r,
   /etc/amx/tr181-qos/extensions/tr181-qos_usp.odl r,
   /etc/amx/tr181-qos/tr181-qos-classification-device.odl r,
   /etc/amx/tr181-qos/tr181-qos-classification.odl r,
@@ -36,13 +41,19 @@ profile tr181-qos /usr/bin/tr181-qos flags=(attach_disconnected, complain) {
   /etc/amx/tr181-qos/tr181-qos-shaper.odl r,
   /etc/amx/tr181-qos/tr181-qos.odl r,
   /etc/amx/tr181-qos/tr181-qos_definition.odl r,
-  /etc/config/tr181-qos/odl/ r,
+  /etc/amx/tr181-qos/defaults.d/ r,
+  /etc/amx/tr181-qos/defaults.d/*.odl r,
+  /etc/config/tr181-qos/ w,
+  /etc/config/tr181-qos/odl/ rw,
   /etc/config/tr181-qos/odl/tr181-qos.odl rw,
   /etc/config/tr181-qos/odl/tr181-qos.odl.tmp rw,
+  /etc/group r,
+  /etc/passwd r,
+  /proc/[0-9]*/net/psched r,
+  /tmp/run/tr181-qos.pid w,
+  /tmp/run/xtables.lock rw,
   /usr/bin/mods/amxb/ r,
   /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
   /usr/bin/mods/usp/ r,
   /usr/bin/mods/usp/mod-amxb-usp.so mr,
-
 }
-

@@ -8,17 +8,79 @@ include <tunables/global>
 
 # No template variables specified
 
-profile tr181-httpaccess /usr/bin/tr181-httpaccess flags=(attach_disconnected, complain) {
+profile tr181-httpaccess /usr/bin/tr181-httpaccess flags=(attach_disconnected, mediate_deleted) {
   include <abstractions/base>
 
+  capability chown,
+  capability dac_override,
+  capability net_bind_service,
+  capability setgid,
+  capability setuid,
+
   /usr/bin/tr181-httpaccess mr,
-
-  # No abstractions specified
-
-  # No policy groups specified
-
-  # No read paths specified
-
-  # No write paths specified
+  /dev/null rw,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-httpaccess/extensions/ r,
+  /etc/amx/tr181-httpaccess/extensions/00_tr181-httpaccess_firewall.odl r,
+  /etc/amx/tr181-httpaccess/extensions/mod-httpaccess-lighttpd_requires.odl r,
+  /etc/amx/tr181-httpaccess/tr181-httpaccess_caps.odl r,
+  /etc/amx/tr181-httpaccess/extensions/tr181-httpaccess_usp.odl r,
+  /etc/amx/tr181-httpaccess/tr181-httpaccess.odl r,
+  /etc/amx/tr181-httpaccess/tr181-httpaccess_definition.odl r,
+  /etc/amx/tr181-httpaccess/tr181-httpaccess_session_definition.odl r,
+  /etc/amx/tr181-httpaccess/tr181-httpaccess_target.odl r,
+  /etc/amx/tr181-httpaccess/tr181-userinterface_definition.odl r,
+  /etc/amx/tr181-httpaccess/defaults.d/ r,
+  /etc/amx/tr181-httpaccess/defaults.d/*.odl r,
+  /etc/config/tr181-httpaccess/ w,
+  /etc/config/tr181-httpaccess/odl/ rw,
+  /etc/config/tr181-httpaccess/odl/tr181-httpaccess.odl rw,
+  /etc/config/tr181-httpaccess/odl/tr181-httpaccess.odl.tmp rw,
+  /etc/config/tr181-httpaccess/pcm/ w,
+  /etc/config/tr181-httpaccess/pcm/tr181-httpaccess-*.json rw,
+  /etc/group r,
+  /etc/lighttpd/conf.d/ r,
+  /etc/lighttpd/conf.d/*.conf r,
+  /etc/lighttpd/lighttpd.template r,
+  /etc/lighttpd/mime.conf r,
+  /etc/lighttpd/mod/[0-9]*LocalGUI.conf rw,
+  /etc/lighttpd/mod-lighttpd.conf rw,
+  /etc/lighttpd/mod/ rw,
+  /etc/passwd r,
+  /etc/ssl/modules.cnf.d/legacy.cnf r,
+  /etc/ssl/modules.cnf.d/pkcs11.cnf r,
+  /etc/ssl/modules.cnf.d/ r,
+  /etc/ssl/openssl.cnf r,
+  /lib/libc.so r,
+  /lib/libgcc_s.so.* r,
+  /proc/sys/net/ipv4/tcp_available_ulp r,
+  /tmp/ r,
+  /tmp/etc/ssl/engines.cnf r,
+  /tmp/etc/ssl/providers.cnf r,
+  /tmp/log/lighttpd/error.log w,
+  /tmp/run/lighttpd.pid w,
+  /tmp/run/tr181-httpaccess.pid w,
+  /tmp/TZ r,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/[0-9]*-mod-amxb-ubus.so r,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+  /usr/lib/engines-*/pkcs*.so r,
+  /usr/lib/libcrypto.so.* r,
+  /usr/lib/libpcre2-8.so.* r,
+  /usr/lib/libssl.so.* r,
+  /usr/lib/lighttpd/mod_authn_file.so r,
+  /usr/lib/lighttpd/mod_auth.so r,
+  /usr/lib/lighttpd/mod_h[0-9]*.so r,
+  /usr/lib/lighttpd/mod_openssl.so r,
+  /usr/lib/lighttpd/mod_proxy.so r,
+  /usr/lib/ossl-modules/legacy.so r,
+  /usr/sbin/lighttpd irx,
 }
-
