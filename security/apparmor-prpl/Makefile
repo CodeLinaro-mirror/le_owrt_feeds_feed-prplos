@@ -98,6 +98,8 @@ endif
 
 APPARMOR_CFLAGS = -I$(PKG_BUILD_DIR)/libraries/libapparmor/include
 APPARMOR_LDFLAGS = -L$(PKG_BUILD_DIR)/libraries/libapparmor/src/.libs
+APPARMOR_ABI_FILE := $(CURDIR)/files/etc/apparmor.d/abi/3.0
+APPARMOR_SOURCE_PROFILES := $(wildcard $(CURDIR)/files/source_profiles/*)
 
 define Build/Configure
 	$(MAKE) -C $(PKG_BUILD_DIR)/libraries/libapparmor configure
@@ -207,6 +209,12 @@ endef
 define Package/apparmor-profiles-prpl/install
 	mkdir -p $(1)/etc/apparmor.d/
 	$(CP) ./files/etc/apparmor.d/* $(1)/etc/apparmor.d/
+	$(foreach profile,$(APPARMOR_SOURCE_PROFILES),\
+                apparmor_parser -Q \
+                        --policy-features="$(APPARMOR_ABI_FILE)" \
+                        -o "$(1)/etc/apparmor.d/$(notdir $(profile)).bin" \
+                        "$(profile)" || exit 1; \
+        )
 endef
 
 $(eval $(call BuildPackage,libapparmor-prpl))

@@ -1,0 +1,56 @@
+# vim:syntax=apparmor
+# AppArmor policy for multisettings
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile multisettings /usr/bin/multisettings flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability dac_read_search,
+  capability dac_override,
+  capability sys_resource,
+  capability setuid,
+  capability setgid,
+
+  /usr/bin/multisettings mr,
+  /bin/busybox ix,
+  /dev/console w,
+  /dev/tty rw,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/multisettings/extensions/ r,
+  /etc/amx/multisettings/extensions/multisettings_usp.odl r,
+  /etc/amx/multisettings/ r,
+  /etc/amx/multisettings/** r,
+  /etc/config/multisettings/ rw,
+  /etc/config/multisettings/odl/ rw,
+  /etc/config/multisettings/** rw,
+  /etc/group r,
+  /etc/passwd r,
+  /etc/sudoers r,
+  /etc/sudoers.d/ r,
+  /etc/sudoers.d/** r,
+  /proc/**/stat r,
+  /proc/sys/kernel/seccomp/actions_avail r,
+  /tmp/TZ r,
+  /tmp/run/multisettings.pid w,
+  /tmp/run/selected_profile w,
+  /usr/bin/sudo ix,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/multisettings/ r,
+  /usr/lib/amx/multisettings/multisettings.so mr,
+}

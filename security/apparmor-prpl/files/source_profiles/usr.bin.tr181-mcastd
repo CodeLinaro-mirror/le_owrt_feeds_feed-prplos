@@ -1,0 +1,49 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-mcastd
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-mcastd /usr/bin/tr181-mcastd flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability dac_override,
+  capability setuid,
+  capability setgid,
+  capability net_raw,
+  capability net_admin,
+  capability setfcap,
+
+  network netlink dgram,
+
+  /usr/bin/tr181-mcastd mr,
+  /dev/console w,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-mcastd/extensions/ r,
+  /etc/amx/tr181-mcastd/extensions/** r,
+  /etc/amx/tr181-mcastd/ r,
+  /etc/amx/tr181-mcastd/** r,
+  /etc/config/tr181-mcastd/ rw,
+  /etc/config/tr181-mcastd/odl/ rw,
+  /etc/config/tr181-mcastd/** rw,
+  /etc/passwd r,
+  /etc/group r,
+  /tmp/run/tr181-mcastd.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/tr181-mcastd/ r,
+  /usr/lib/amx/tr181-mcastd/libmcastd.so mr,
+  /usr/lib/libmcastd*.so* mr,
+}

@@ -1,0 +1,44 @@
+# vim:syntax=apparmor
+# AppArmor policy for wan-manager
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile wan-manager /usr/bin/wan-manager flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability dac_override,
+  capability setuid,
+  capability setgid,
+
+  /usr/bin/wan-manager mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/wan-manager/extensions/ r,
+  /etc/amx/wan-manager/extensions/*.odl r,
+  /etc/amx/wan-manager/ r,
+  /etc/amx/wan-manager/** r,
+  /etc/config/wan-manager/ rw,
+  /etc/config/wan-manager/odl/ rw,
+  /etc/config/wan-manager/** rw,
+  /etc/group r,
+  /etc/passwd r,
+  /tmp/run/wan-manager.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/wan-manager/ r,
+  /usr/lib/amx/wan-manager/wan-manager.so mr,
+}

@@ -1,0 +1,62 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-bridging
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-bridging /usr/bin/tr181-bridging flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability dac_override,
+  capability net_admin,
+  capability setuid,
+  capability setgid,
+
+  /usr/bin/tr181-bridging mr,
+  /dev/console w,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-bridging/extensions/ r,
+  /etc/amx/tr181-bridging/extensions/tr181-bridging_usp.odl r,
+  /etc/amx/tr181-bridging/ r,
+  /etc/amx/tr181-bridging/** r,
+  /etc/config/tr181-bridging/ rw,
+  /etc/config/tr181-bridging/odl/ rw,
+  /etc/config/tr181-bridging/** rw,
+  /etc/group r,
+  /etc/passwd r,
+  /sys/devices/virtual/net/br-guest/bridge/ageing_time r,
+  /sys/devices/virtual/net/br-guest/bridge/forward_delay r,
+  /sys/devices/virtual/net/br-guest/bridge/hello_time r,
+  /sys/devices/virtual/net/br-guest/bridge/max_age r,
+  /sys/devices/virtual/net/br-guest/bridge/priority r,
+  /sys/devices/virtual/net/br-guest/bridge/stp_state r,
+  /sys/devices/virtual/net/br-lan/bridge/ageing_time r,
+  /sys/devices/virtual/net/br-lan/bridge/forward_delay r,
+  /sys/devices/virtual/net/br-lan/bridge/hello_time r,
+  /sys/devices/virtual/net/br-lan/bridge/max_age r,
+  /sys/devices/virtual/net/br-lan/bridge/priority r,
+  /sys/devices/virtual/net/br-lan/bridge/stp_state r,
+  /sys/devices/virtual/net/br-lcm/bridge/ageing_time r,
+  /sys/devices/virtual/net/br-lcm/bridge/forward_delay r,
+  /sys/devices/virtual/net/br-lcm/bridge/hello_time r,
+  /sys/devices/virtual/net/br-lcm/bridge/max_age r,
+  /sys/devices/virtual/net/br-lcm/bridge/priority r,
+  /sys/devices/virtual/net/br-lcm/bridge/stp_state r,
+  /tmp/run/tr181-bridging.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/tr181-bridging/ r,
+  /usr/lib/amx/tr181-bridging/tr181-bridging.so mr,
+}

@@ -1,0 +1,62 @@
+# vim:syntax=apparmor
+# AppArmor policy for cwmp_plugin
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile cwmp_plugin /usr/bin/cwmp_plugin flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability dac_override,
+  capability setuid,
+  capability setgid,
+
+  /usr/bin/cwmp_plugin mr,
+  / r,
+  /etc/amx/cwmp_plugin/ r,
+  /etc/amx/cwmp_plugin/** r,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/** r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/config/cwmp_plugin/ rw,
+  /etc/config/cwmp_plugin/odl/ rw,
+  /etc/config/cwmp_plugin/** rw,
+  /etc/config/autocert/cpe.crt r,
+  /etc/group r,
+  /etc/hosts r,
+  /etc/passwd r,
+  /etc/ssl/certs/ r,
+  /etc/ssl/certs/** r,
+  /etc/ssl/openssl.cnf r,
+  /etc/ssl/modules.cnf.d/ r,
+  /etc/ssl/modules.cnf.d/** r,
+  /etc/softhsm2.conf r,
+  /etc/softhsm/tokens/ r,
+  /etc/softhsm/tokens/** rwk,
+  /tmp/run/cwmp_plugin.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/** mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/** mr,
+  /usr/lib/amx/cwmp_plugin/ r,
+  /usr/lib/amx/cwmp_plugin/cwmp_plugin.so mr,
+  /cfg/etc/acl/merged/cwmp.json r,
+  /tmp/resolv.conf r,
+  /tmp/TZ r,
+  /tmp/etc/ssl/engines.cnf r,
+  /tmp/etc/ssl/providers.cnf r,
+  /usr/bin/cwmpd ix,
+  /usr/lib/ r,
+  /usr/lib/amx/cwmp_plugin/ r,
+  /usr/lib/amx/cwmp_plugin/cwmp_plugin.so mr,
+  /usr/share/ca-certificates/**/ca-certificate.crt r,
+}
