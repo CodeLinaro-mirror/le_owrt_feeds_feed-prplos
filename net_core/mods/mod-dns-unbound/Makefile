@@ -3,11 +3,11 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mod-dns-unbound
-PKG_VERSION:=PPW-2210
+PKG_VERSION:=test_PPW-2210
 SHORT_DESCRIPTION:=Ambiorix module to manage Unbound as DNS forwarder
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=PPW-2210
+PKG_SOURCE_VERSION:=test_PPW-2210
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-dns-unbound.git
 PKG_MIRROR_HASH:=skip
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)

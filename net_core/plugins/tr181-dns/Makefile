@@ -3,11 +3,11 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-dns
-PKG_VERSION:=dev_PPW-2210_unbound-caps
+PKG_VERSION:=test_PPW-2210_unbound-caps
 SHORT_DESCRIPTION:=dns plugin
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=dev_PPW-2210_unbound-caps
+PKG_SOURCE_VERSION:=test_PPW-2210_unbound-caps
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dns.git
 PKG_MIRROR_HASH:=skip
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
