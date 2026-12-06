@@ -1,0 +1,35 @@
+include $(TOPDIR)/rules.mk
+include $(INCLUDE_DIR)/kernel.mk
+
+PKG_NAME:=icp20100
+PKG_RELEASE:=1
+
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/kmodules/icp20100.git
+PKG_SOURCE_DATE:=2026-12-13
+PKG_SOURCE_VERSION:=5eb5d80cc5fc8e4517f1a664b774fd3b15c8acc9
+PKG_MIRROR_HASH:=d287799d143b47c15ecf654c266ac8a1f55bf63243743e7e2b8ee32ae0f9dac3
+
+PKG_LICENSE:=GPL-2.0-only
+PKG_LICENSE_FILES:=COPYING LICENSES/GPL-2.0-only.txt
+PKG_EXTMOD_SUBDIRS:=drivers/iio/pressure
+
+include $(INCLUDE_DIR)/package.mk
+
+define KernelPackage/iio-icp20100
+  SUBMENU:=Industrial I/O Modules
+  TITLE:=InvenSense ICP-20100 pressure sensor driver
+  DEPENDS:=+kmod-iio-core +kmod-regmap-i2c +kmod-i2c-core
+  FILES:=$(PKG_BUILD_DIR)/drivers/iio/pressure/icp20100.ko
+  AUTOLOAD:=$(call AutoProbe,icp20100)
+endef
+
+define KernelPackage/iio-icp20100/description
+  Support for InvenSense ICP-20100 I2C pressure and temperature sensors.
+endef
+
+define Build/Compile
+	$(KERNEL_MAKE) M="$(PKG_BUILD_DIR)/drivers/iio/pressure" modules
+endef
+
+$(eval $(call KernelPackage,iio-icp20100))
