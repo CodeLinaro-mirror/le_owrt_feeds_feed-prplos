@@ -1,0 +1,75 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-periodicfileupload
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-periodicfileupload /usr/bin/tr181-periodicfileupload flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+ 
+  capability dac_read_search,
+
+  /usr/bin/tr181-periodicfileupload mr,
+  /bin/busybox irx,
+  /data/oops/ r,
+  /dev/null rw,
+  /dev/tty rw,
+
+  /etc/amx/cli/ba-cli.conf r,
+  /etc/amx/cli/ba-cli.init r,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-periodicfileupload/extensions/ r,
+  /etc/amx/tr181-periodicfileupload/extensions/tr181-periodicfileupload.odl r,
+  /etc/amx/tr181-periodicfileupload/tr181-periodicfileupload.odl r,
+  /etc/amx/tr181-periodicfileupload/tr181-periodicfileupload_definition.odl r,
+  /etc/amx/tr181-periodicfileupload/tr181-periodicfileupload_transfer_definition.odl r,
+  /etc/amx/tr181-periodicfileupload/tr181-periodicfileupload_upc.odl r,
+  /etc/config/tr181-periodicfileupload/odl/ r,
+  /etc/config/tr181-periodicfileupload/odl/tr181-periodicfileupload.odl rw,
+  /etc/config/tr181-periodicfileupload/odl/tr181-periodicfileupload.odl.tmp rw,
+  /etc/group r,
+  /etc/passwd r,
+  /etc/passwd r,
+  /lib/libc.so r,
+  /lib/libgcc_s.so.* r,
+  /lib/libubox.so.[0-9]* r,
+  /lib/libubus.so.[0-9]* r,
+  /proc/sys/kernel/cap_last_cap r,
+  /tmp/faults.tar rw,
+  /tmp/oops.tar rw,
+  /tmp/run/ubus/ubus.sock r,
+  /usr/bin/amx-cli irx,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+  /usr/bin/periodicfileupload/post_faults.sh irx,
+  /usr/bin/periodicfileupload/post_oops.sh irx,
+  /usr/bin/periodicfileupload/pre_faults.sh irx,
+  /usr/bin/periodicfileupload/pre_oops.sh irx,
+  /usr/lib/amx/amx-cli/mod-ba-cli.so r,
+  /usr/lib/libamxa.so.* r,
+  /usr/lib/libamxb.so.* r,
+  /usr/lib/libamxc.so.* r,
+  /usr/lib/libamxd.so.* r,
+  /usr/lib/libamxj.so.* r,
+  /usr/lib/libamxm.so.* r,
+  /usr/lib/libamxo.so.* r,
+  /usr/lib/libamxp.so.* r,
+  /usr/lib/libamxs.so.* r,
+  /usr/lib/libamxt.so.* r,
+  /usr/lib/libcap-ng.so.* r,
+  /usr/lib/libevent-[0-9.]*.so.* r,
+  /usr/lib/liburiparser.so.* r,
+  /usr/lib/libyajl.so.* r,
+}

@@ -1,0 +1,46 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-usermanagement
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-usermanagement /usr/bin/tr181-usermanagement flags=(attach_disconnected) {
+  include <abstractions/base>
+
+  /usr/bin/tr181-usermanagement mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-usermanagement/extensions/ r,
+  /etc/amx/tr181-usermanagement/extensions/tr181-usermanagement_usp.odl r,
+  /etc/amx/tr181-usermanagement/tr181-usermanagement.odl r,
+  /etc/amx/tr181-usermanagement/tr181-usermanagement_definition.odl r,
+  /etc/amx/tr181-usermanagement/tr181-usermanagement_group.odl r,
+  /etc/amx/tr181-usermanagement/tr181-usermanagement_role.odl r,
+  /etc/amx/tr181-usermanagement/tr181-usermanagement_supportedshell.odl r,
+  /etc/amx/tr181-usermanagement/tr181-usermanagement_user.odl r,
+  /etc/config/tr181-usermanagement/odl/ r,
+  /etc/config/tr181-usermanagement/odl/tr181-usermanagement.odl rw,
+  /etc/config/tr181-usermanagement/odl/tr181-usermanagement.odl.tmp rw,
+  /etc/group rw,
+  /etc/group.backup w,
+  /etc/group.new rw,
+  /etc/passwd rw,
+  /etc/passwd.backup w,
+  /etc/passwd.new rw,
+  /etc/shadow rw,
+  /etc/shadow.backup w,
+  /etc/shadow.new rw,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+}

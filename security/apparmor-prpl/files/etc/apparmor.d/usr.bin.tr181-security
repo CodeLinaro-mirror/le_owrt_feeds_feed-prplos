@@ -1,0 +1,33 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-security
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-security /usr/bin/tr181-security flags=(attach_disconnected) {
+  include <abstractions/base>
+
+  /usr/bin/tr181-security mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-security/extensions/ r,
+  /etc/amx/tr181-security/extensions/tr181-security_usp.odl r,
+  /etc/amx/tr181-security/tr181-security.odl r,
+  /etc/amx/tr181-security/tr181-security_definition.odl r,
+  /etc/config/autocert/ r,
+  /etc/config/autocert/cpe.crt r,
+  /etc/config/tr181-security/odl/ r,
+  /etc/config/tr181-security/odl/tr181-security.odl rw,
+  /etc/config/tr181-security/odl/tr181-security.odl.tmp rw,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+}

@@ -1,0 +1,41 @@
+# vim:syntax=apparmor
+# AppArmor policy for wifi-scheduler
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile wifi-scheduler /usr/bin/wifi-scheduler flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  /usr/bin/wifi-scheduler mr,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/global.d/ r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/wifi-scheduler/defaults/*.odl r,
+  /etc/amx/wifi-scheduler/defaults/ r,
+  /etc/amx/wifi-scheduler/extensions/ r,
+  /etc/amx/wifi-scheduler/extensions/wifi-scheduler_usp.odl r,
+  /etc/amx/wifi-scheduler/wifi-scheduler_definition.odl r,
+  /etc/amx/wifi-scheduler/wifi-scheduler.odl r,
+  /etc/amx/wifi-scheduler/wifi-scheduler_upc.odl r,
+  /etc/config/wifi-scheduler/ w,
+  /etc/config/wifi-scheduler/odl/ rw,
+  /etc/config/wifi-scheduler/odl/wifi-scheduler.odl.tmp rw,
+  /etc/config/wifi-scheduler/odl/wifi-scheduler.odl w,
+  /etc/config/wifi-scheduler/pcm/ w,
+  /etc/config/wifi-scheduler/pcm/wifi-scheduler*.json rw,
+  /tmp/run/wifi-scheduler.pid w,
+  /tmp/TZ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so r,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so r,
+  /usr/bin/mods/usp/ r,
+}

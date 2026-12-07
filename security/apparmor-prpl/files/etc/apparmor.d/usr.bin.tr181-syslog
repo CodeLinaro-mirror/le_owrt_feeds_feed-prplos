@@ -1,0 +1,41 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-syslog
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-syslog /usr/bin/tr181-syslog flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  /usr/bin/tr181-syslog mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-syslog/extensions/ r,
+  /etc/amx/tr181-syslog/extensions/tr181-syslog_usp.odl r,
+  /etc/amx/tr181-syslog/tr181-syslog.odl r,
+  /etc/amx/tr181-syslog/tr181-syslog_definition.odl r,
+  /etc/amx/tr181-syslog/tr181-syslog_definition_action.odl r,
+  /etc/amx/tr181-syslog/tr181-syslog_definition_filter.odl r,
+  /etc/amx/tr181-syslog/tr181-syslog_definition_source.odl r,
+  /etc/amx/tr181-syslog/tr181-syslog_definition_template.odl r,
+  /etc/config/tr181-syslog/odl/ r,
+  /etc/config/tr181-syslog/odl/tr181-syslog.odl rw,
+  /etc/config/tr181-syslog/odl/tr181-syslog.odl.tmp rw,
+  /etc/syslog-ng.conf w,
+  /etc/syslog-ng.tmp.conf rw,
+  /sys/devices/virtual/thermal/thermal_zone[0-9]*/temp r,
+  /tmp/TZ r,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+}

@@ -1,0 +1,17 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-usb
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-usb /usr/bin/tr181-usb flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+  
+  /sys/devices/platform/**/power/control r,
+  /sys/devices/platform/**/power/pm_qos_no_power_off r,
+  /sys/devices/platform/**/power/runtime_status r,
+}
