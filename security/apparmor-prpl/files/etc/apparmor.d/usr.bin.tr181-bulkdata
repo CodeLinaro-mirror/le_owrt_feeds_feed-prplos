@@ -1,0 +1,34 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-bulkdata
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-bulkdata /usr/bin/tr181-bulkdata flags=(attach_disconnected) {
+  include <abstractions/base>
+
+  /usr/bin/tr181-bulkdata mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/mod_pcm_svc.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-bulkdata/extensions/ r,
+  /etc/amx/tr181-bulkdata/extensions/tr181-bulkdata_usp.odl r,
+  /etc/amx/tr181-bulkdata/tr181-bulkdata.odl r,
+  /etc/amx/tr181-bulkdata/tr181-bulkdata_definition.odl r,
+  /etc/amx/tr181-bulkdata/tr181-bulkdata_prefix.odl r,
+  /etc/amx/tr181-bulkdata/tr181-bulkdata_upc.odl r,
+  /etc/config/tr181-bulkdata/odl/ r,
+  /etc/config/tr181-bulkdata/odl/tr181-bulkdata.odl rw,
+  /etc/config/tr181-bulkdata/odl/tr181-bulkdata.odl.tmp rw,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+}

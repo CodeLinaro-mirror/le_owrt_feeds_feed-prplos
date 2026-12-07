@@ -1,5 +1,5 @@
 # vim:syntax=apparmor
-# AppArmor policy for multisettings
+# AppArmor policy for tr181-led
 # ###AUTHOR###
 # ###COPYRIGHT###
 # ###COMMENT###
@@ -8,10 +8,10 @@ include <tunables/global>
 
 # No template variables specified
 
-profile multisettings /usr/bin/multisettings flags=(attach_disconnected) {
+profile tr181-led /usr/bin/tr181-led flags=(attach_disconnected) {
   include <abstractions/base>
 
-  /usr/bin/multisettings mr,
+  /usr/bin/tr181-led mr,
   /etc/amx/global.d/ r,
   /etc/amx/global.d/01_global_variables.odl r,
   /etc/amx/modules/global_trace.odl r,
@@ -19,13 +19,16 @@ profile multisettings /usr/bin/multisettings flags=(attach_disconnected) {
   /etc/amx/modules/mod_pcm_svc.odl r,
   /etc/amx/modules/mod_sahtrace.odl r,
   /etc/amx/modules/usp/local-agent.odl r,
-  /etc/amx/multisettings/extensions/ r,
-  /etc/amx/multisettings/extensions/multisettings_usp.odl r,
-  /etc/amx/multisettings/multisettings.odl r,
-  /etc/amx/multisettings/multisettings_definition.odl r,
-  /etc/config/multisettings/odl/ r,
-  /etc/config/multisettings/odl/multisettings.odl rw,
-  /etc/config/multisettings/odl/multisettings.odl.tmp rw,
+  /etc/amx/tr181-led/defaults.d/ r,
+  /etc/amx/tr181-led/defaults.d/00_tr181-led_defaults.odl r,
+  /etc/amx/tr181-led/extensions/ r,
+  /etc/amx/tr181-led/extensions/tr181-led_usp.odl r,
+  /etc/amx/tr181-led/tr181-led.odl r,
+  /etc/amx/tr181-led/tr181-led_definition.odl r,
+  /etc/amx/tr181-led/tr181-led_upc.odl r,
+  /etc/config/tr181-led/odl/ r,
+  /etc/config/tr181-led/odl/tr181-led.odl rw,
+  /etc/config/tr181-led/odl/tr181-led.odl.tmp rw,
   /usr/bin/mods/amxb/ r,
   /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
   /usr/bin/mods/usp/ r,

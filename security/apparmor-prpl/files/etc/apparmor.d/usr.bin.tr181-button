@@ -1,0 +1,33 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-button
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-button /usr/bin/tr181-button flags=(attach_disconnected) {
+  include <abstractions/base>
+
+  /usr/bin/tr181-button mr,
+  /dev/input/event0 r,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-button/extensions/ r,
+  /etc/amx/tr181-button/extensions/tr181-button_usp.odl r,
+  /etc/amx/tr181-button/tr181-button.odl r,
+  /etc/amx/tr181-button/tr181-button_definition.odl r,
+  /etc/config/tr181-button/odl/ r,
+  /etc/config/tr181-button/odl/tr181-button.odl rw,
+  /etc/config/tr181-button/odl/tr181-button.odl.tmp rw,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+}

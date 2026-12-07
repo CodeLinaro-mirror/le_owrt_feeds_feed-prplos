@@ -1,0 +1,35 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-conmon
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-conmon /usr/bin/tr181-conmon flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability net_raw,
+
+  /usr/bin/tr181-conmon mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-conmon/extensions/ r,
+  /etc/amx/tr181-conmon/extensions/tr181-conmon_usp.odl r,
+  /etc/amx/tr181-conmon/tr181-conmon-entry-stats.odl r,
+  /etc/amx/tr181-conmon/tr181-conmon-entry.odl r,
+  /etc/amx/tr181-conmon/tr181-conmon.odl r,
+  /etc/amx/tr181-conmon/tr181-conmon_definition.odl r,
+  /etc/config/tr181-conmon/odl/tr181-conmon.odl rw,
+  /etc/config/tr181-conmon/odl/tr181-conmon.odl.tmp rw,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+}

@@ -1,0 +1,51 @@
+# vim:syntax=apparmor
+# AppArmor policy for tr181-ipdiagnostics
+# ###AUTHOR###
+# ###COPYRIGHT###
+# ###COMMENT###
+
+include <tunables/global>
+
+# No template variables specified
+
+profile tr181-ipdiagnostics /usr/bin/tr181-ipdiagnostics flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/base>
+
+  capability chown,
+  capability dac_override,
+  capability setgid,
+  capability setuid,
+
+  /usr/bin/tr181-ipdiagnostics mr,
+  /etc/amx/global.d/ r,
+  /etc/amx/global.d/01_global_variables.odl r,
+  /etc/amx/modules/global_ip_interfaces.odl r,
+  /etc/amx/modules/global_trace.odl r,
+  /etc/amx/modules/global_variables.odl r,
+  /etc/amx/modules/mod_sahtrace.odl r,
+  /etc/amx/modules/usp/local-agent.odl r,
+  /etc/amx/tr181-ipdiagnostics/extensions/ r,
+  /etc/amx/tr181-ipdiagnostics/extensions/tr181-ipdiagnostics_usp.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_definition.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_downdiag.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_download.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_iplayercapacity.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_ipping.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_traceroute.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_updiag.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_upload.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_defaults/*.odl r,
+  /etc/amx/tr181-ipdiagnostics/tr181-ipdiagnostics_defaults/ r,
+  /etc/config/tr181-ipdiagnostics/ w,
+  /etc/config/tr181-ipdiagnostics/odl/ w,
+  /etc/config/tr181-ipdiagnostics/odl/tr181-ipdiagnostics.odl rw,
+  /etc/config/tr181-ipdiagnostics/odl/tr181-ipdiagnostics.odl.tmp rw,
+  /etc/group r,
+  /etc/passwd r,
+  /tmp/run/tr181-ipdiagnostics.pid w,
+  /usr/bin/mods/amxb/ r,
+  /usr/bin/mods/amxb/05-mod-amxb-ubus.so mr,
+  /usr/bin/mods/usp/ r,
+  /usr/bin/mods/usp/mod-amxb-usp.so mr,
+}
