@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=softhsm2
 PKG_VERSION:=2.6.1
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE_URL:=https://github.com/softhsm/SoftHSMv2/archive/refs/tags
 PKG_SOURCE:=$(PKG_VERSION).zip
@@ -20,6 +20,7 @@ PKG_FIXUP:=autoreconf
 PKG_INSTALL:=1
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/cabundle.mk
 
 define Package/softhsm2
 	SECTION:=utils
@@ -35,18 +36,13 @@ endef
 define Package/softhsm2/install
 	$(INSTALL_DIR) $(1)/usr/lib/softhsm $(1)/usr/bin $(1)/etc/softhsm/tokens $(1)/etc/init.d
 	$(INSTALL_DIR) $(1)/root/certs $(1)/etc/config/autocert $(1)/usr/share/ca-certificates/test
-	$(INSTALL_DIR) $(1)/etc/amx/tr181-security/defaults.d
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/softhsm/libsofthsm2.so* $(1)/usr/lib/softhsm/
 	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/softhsm2-util $(1)/usr/bin/
 	$(CP) ./files/softhsm2.conf $(1)/etc/softhsm2.conf
 	$(CP) ./files/softhsm $(1)/etc/init.d/
 	$(CP) ./files/ca.crt $(1)/usr/share/ca-certificates/test/
 	$(CP) ./files/ca.key $(1)/root/certs/
-	# Manually create all-in-one ca-certificate.crt and precalculated hash.
-	# To be replaced with a script based solution.
-	$(CP) ./files/ca.crt $(1)/usr/share/ca-certificates/test/ca-certificate.crt
-	$(LN) ca.crt $(1)/usr/share/ca-certificates/test/3387b84d.0
-	$(CP) ./files/01_softhsm_test_ca.odl $(1)/etc/amx/tr181-security/defaults.d/
+	$(call CABundle/Install,$(1),test,/usr/share/ca-certificates/test,01)
 endef
 
 $(eval $(call BuildPackage,softhsm2))
