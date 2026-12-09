@@ -11,10 +11,10 @@ PKG_NAME:=dnsmasq-prpl
 PKG_RELEASE:=2
 
 PKG_VERSION:=2.90
-PKG_SOURCE:=dnsmasq-prpl-stable-2.90_v0.1.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/mirrors/dnsmasq/-/archive/prpl/stable-2.90_v0.1.0
-PKG_HASH:=4d0cb3f41095ea1554bfcffc876b252326e78c3a1e26ed8d7fb3ee89194d5071
-PKG_BUILD_DIR:=$(BUILD_DIR)/dnsmasq-prpl-stable-2.90_v0.1.0
+PKG_SOURCE:=dnsmasq-prpl-stable-2.90_v0.1.3.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/mirrors/dnsmasq/-/archive/prpl/stable-2.90_v0.1.3
+PKG_HASH:=7db84647cde3d9e2bf435f2d8b2575f33f4f6d7366e11a6265e6e495d8402537
+PKG_BUILD_DIR:=$(BUILD_DIR)/dnsmasq-prpl-stable-2.90_v0.1.3
 
 PKG_LICENSE:=GPL-2.0
 PKG_LICENSE_FILES:=COPYING
