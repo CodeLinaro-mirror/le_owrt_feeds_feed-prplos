@@ -14,8 +14,9 @@ PKG_LICENSE:=BSD-3-Clause
 PKG_LICENSE_FILES:=LICENSE
 PKG_FIXUP:=autoreconf
 PKG_INSTALL=1
+PKG_CONFIG_DEPENDS:=CONFIG_OBUSPA_RUN_AS_USER CONFIG_OBUSPA_RUN_AS_GROUP
 
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -23,6 +24,7 @@ define Package/$(PKG_NAME)
   CATEGORY:=prpl Foundation
   SUBMENU:=Utilities
   TITLE:=Provides User Services Platform (USP) Agent.
+  USERID:=obuspa=369:obuspa=369:certificates=250
   DEPENDS +=+libsqlite3
   DEPENDS +=+libcurl
   DEPENDS +=+libmosquitto
@@ -46,6 +48,7 @@ define Package/$(PKG_NAME)/install
 	if [ -d ./files ]; then \
 		$(CP)  ./files/* $(1)/; \
 	fi
+	$(SED) 's/@OBUSPA_RUN_AS_USER@/$(call qstrip,$(CONFIG_OBUSPA_RUN_AS_USER))/; s/@OBUSPA_RUN_AS_GROUP@/$(call qstrip,$(CONFIG_OBUSPA_RUN_AS_GROUP))/' $(1)/etc/init.d/obuspa
 endef
 
 define Package/$(PKG_NAME)/config

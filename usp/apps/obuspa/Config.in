@@ -5,4 +5,16 @@ config OBUSPA_WEBSOCKET_MTP_SUPPORT
     bool "Whether WebSocket MTP support is enabled in the obuspa"
     default n
 
+config OBUSPA_RUN_AS_USER
+    string "User obuspa runs as"
+    default "obuspa"
+    help
+      root keeps the behaviour of earlier releases.
+
+config OBUSPA_RUN_AS_GROUP
+    string "Group obuspa runs as"
+    default "obuspa"
+    help
+      root keeps the behaviour of earlier releases.
+
 endmenu

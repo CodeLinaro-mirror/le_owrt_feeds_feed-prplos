@@ -8,7 +8,15 @@ PROG=/usr/bin/obuspa
 CONFIGURATION=obuspa
 
 RESET_FILE="/etc/config/obuspa_param_reset.txt"
-SQL_DB_FILE="/etc/obuspa.db"
+RUN_AS_USER="@OBUSPA_RUN_AS_USER@"
+RUN_AS_GROUP="@OBUSPA_RUN_AS_GROUP@"
+SQL_DB_DIR="/etc/obuspa"
+SQL_DB_FILE="${SQL_DB_DIR}/obuspa.db"
+# Location of the database before obuspa ran as a non-root user
+OLD_SQL_DB_FILE="/etc/obuspa.db"
+USP_RUN_DIR="/var/run/usp"
+# Location of the CLI socket before it moved to ${USP_RUN_DIR}
+OLD_CLI_SOCKET="/tmp/usp_cli"
 
 # Points to CA Bundle data model entry relevant for USP communication
 CA_BUNDLE="Security.CABundle.test"
@@ -53,10 +61,48 @@ get_wait_ca_bundle()
 	echo "$BUNDLE_PATH"
 }
 
+file_owner()
+{
+	ls -ldn "${1}" | awk '{ print $3 }'
+}
+
+prepare_files()
+{
+	local f path
+
+	mkdir -p ${SQL_DB_DIR}
+	if [ -f "${OLD_SQL_DB_FILE}" ] && [ ! -f "${SQL_DB_FILE}" ]; then
+		for f in "" "-journal" "-wal" "-shm"; do
+			[ -f "${OLD_SQL_DB_FILE}${f}" ] && mv "${OLD_SQL_DB_FILE}${f}" "${SQL_DB_FILE}${f}"
+		done
+	fi
+	mkdir -p ${USP_RUN_DIR}
+	rm -f ${OLD_CLI_SOCKET}
+
+	[ "${RUN_AS_USER}" = "root" ] && return 0
+
+	chown -R ${RUN_AS_USER}:${RUN_AS_GROUP} ${SQL_DB_DIR}
+	chmod 0700 ${SQL_DB_DIR}
+	chown ${RUN_AS_USER}:${RUN_AS_GROUP} ${USP_RUN_DIR}
+	chmod 0755 ${USP_RUN_DIR}
+
+	for path in ${USP_RUN_DIR}/sockets ${USP_RUN_DIR}/sockets/authenticated; do
+		[ -d "${path}" ] && [ "$(file_owner ${path})" = "0" ] && chown ${RUN_AS_USER}:${RUN_AS_GROUP} ${path}
+	done
+	for path in ${USP_RUN_DIR}/broker_* ${USP_RUN_DIR}/sockets/authenticated/broker_*; do
+		[ -e "${path}" ] && [ "$(file_owner ${path})" = "0" ] && chown -R ${RUN_AS_USER}:${RUN_AS_GROUP} ${path}
+	done
+	return 0
+}
+
 register_service()
 {
 	procd_open_instance ${CONFIGURATION}
 	procd_set_param command ${PROG}
+	if [ "${RUN_AS_USER}" != "root" ]; then
+		procd_set_param user ${RUN_AS_USER}
+		procd_set_param group ${RUN_AS_GROUP}
+	fi
 
 	procd_set_param stdout 1
 	procd_set_param stderr 1
@@ -96,7 +142,11 @@ register_service()
 }
 
 start_service() {
-	mkdir -p /var/run/usp/
+	if ! grep -q "^${RUN_AS_USER}:" /etc/passwd; then
+		logger -t obuspa -p daemon.err "user ${RUN_AS_USER} does not exist, obuspa not started"
+		return 1
+	fi
+	prepare_files
 	register_service
 }
 
