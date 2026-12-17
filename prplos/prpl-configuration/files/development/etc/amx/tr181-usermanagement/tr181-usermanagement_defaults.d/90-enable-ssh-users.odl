@@ -1,0 +1,8 @@
+%populate {
+    object Users.User.ssh_lan-user {
+        parameter Enable = true;
+    }
+    object Users.User.ssh_wan-user {
+        parameter Enable = true;
+    }
+}

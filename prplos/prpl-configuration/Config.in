@@ -18,6 +18,15 @@ config PRPL_CPE_OPMODE_EXTENDER
 
 endchoice
 
+config PRPL_CONFIGURATION_DEVELOPMENT
+	bool "Install development defaults"
+	default n
+	help
+	  Development defaults, set by the development profile: root enabled
+	  with an empty password, the ssh_lan and ssh_wan users enabled, and the
+	  LAN SSH server enabled with root and password login. Never enable
+	  this on a production build.
+
 config PRPL_CPE_OPMODE
 	string
 	default "gateway" if PRPL_CPE_OPMODE_GATEWAY

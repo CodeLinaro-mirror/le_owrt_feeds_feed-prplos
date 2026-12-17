@@ -1,0 +1,8 @@
+%populate {
+    object SSH.Server.lan {
+        parameter Enable = true;
+        parameter AllowRootLogin = true;
+        parameter AllowRootPasswordLogin = true;
+        parameter AllowPasswordLogin = true;
+    }
+}
