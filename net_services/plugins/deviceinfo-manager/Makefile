@@ -3,13 +3,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=deviceinfo-manager
-PKG_VERSION:=v2.52.1
+PKG_VERSION:=v2.52.2
 SHORT_DESCRIPTION:=TR-181 compatible DeviceInfo plugin
 
-PKG_SOURCE:=tr181-deviceinfo-v2.52.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-deviceinfo/-/archive/v2.52.1
-PKG_HASH:=d74ee6ac109abd0cfbc68dbafa3bf608b5dc668e0ed8964fab53724c83104241
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-deviceinfo-v2.52.1
+PKG_SOURCE:=tr181-deviceinfo-v2.52.2.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-deviceinfo/-/archive/v2.52.2
+PKG_HASH:=924816d44a5b71096c6562a5955d7367b620128977f6e092eaaed4767b4d4154
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-deviceinfo-v2.52.2
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
