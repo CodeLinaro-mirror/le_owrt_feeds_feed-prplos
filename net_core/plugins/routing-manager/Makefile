@@ -3,13 +3,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=routing-manager
-PKG_VERSION:=v1.38.2
+PKG_VERSION:=v1.38.3
 SHORT_DESCRIPTION:=Implementation of Device
 
-PKG_SOURCE:=tr181-routing-v1.38.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-routing/-/archive/v1.38.2
-PKG_HASH:=ed7ba775e7ab4d44e6d0631344a618877484ebd829fc7b4b255c4e40ca69c1ea
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-routing-v1.38.2
+PKG_SOURCE:=tr181-routing-v1.38.3.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-routing/-/archive/v1.38.3
+PKG_HASH:=177f2480aa3e916e4794bc382c309825c762a861386e5ca86c6416ef3805de66
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-routing-v1.38.3
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
