@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-firewall
-PKG_VERSION:=v8.22.0
+PKG_VERSION:=bugfix_PCF-2886-ipv6-bogon-filter-per-interface
 SHORT_DESCRIPTION:=TR181 firewall manager
 
-PKG_SOURCE:=tr181-firewall-v8.22.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall/-/archive/v8.22.0
-PKG_HASH:=769a5324d785de04ae1d34759d0cb75d845892f53395519304c87861c1859833
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-firewall-v8.22.0
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=bugfix/PCF-2886-ipv6-bogon-filter-per-interface
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
