@@ -15,7 +15,8 @@ PKG_LICENSE_FILES:=LICENSE
 PKG_FIXUP:=autoreconf
 PKG_INSTALL=1
 
-PKG_RELEASE:=2
+PKG_RELEASE:=4
+PKG_CONFIG_DEPENDS:=CONFIG_OBUSPA_CDROUTER_TEST_CONTROLLER
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -46,6 +47,8 @@ define Package/$(PKG_NAME)/install
 	if [ -d ./files ]; then \
 		$(CP)  ./files/* $(1)/; \
 	fi
+	$(if $(CONFIG_OBUSPA_CDROUTER_TEST_CONTROLLER), \
+		cat ./cdrouter/obuspa_param_reset_cdrouter.txt >> $(1)/etc/config/obuspa_param_reset.txt)
 endef
 
 define Package/$(PKG_NAME)/config

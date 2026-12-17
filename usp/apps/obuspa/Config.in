@@ -5,4 +5,12 @@ config OBUSPA_WEBSOCKET_MTP_SUPPORT
     bool "Whether WebSocket MTP support is enabled in the obuspa"
     default n
 
+config OBUSPA_CDROUTER_TEST_CONTROLLER
+    bool "Add the CDRouter STOMP test controller to the factory reset file"
+    default n
+    help
+      Adds a USP Controller, STOMP connection and MTP pointing at
+      controller.cdroutertest.com, used by the prpl CI CDRouter USP tests.
+      Never enable this on a production build.
+
 endmenu
