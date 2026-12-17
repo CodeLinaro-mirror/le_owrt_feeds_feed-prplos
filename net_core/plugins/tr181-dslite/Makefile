@@ -6,10 +6,10 @@ PKG_NAME:=tr181-dslite
 PKG_VERSION:=v0.17.0
 SHORT_DESCRIPTION:=TR-181 compatible DSLite plugin
 
-PKG_SOURCE:=tr181-dslite-v0.17.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dslite/-/archive/v0.17.0
-PKG_HASH:=a998f55a26418e04abeff772324a748548bab01f482bfb2be2450c9bee6e6e59
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dslite-v0.17.0
+PKG_SOURCE:=tr181-dslite-9d4ad0f50dc6d3b79a294c243945919b3e5d9081.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-dslite/-/archive/9d4ad0f50dc6d3b79a294c243945919b3e5d9081
+PKG_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-dslite-9d4ad0f50dc6d3b79a294c243945919b3e5d9081
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
