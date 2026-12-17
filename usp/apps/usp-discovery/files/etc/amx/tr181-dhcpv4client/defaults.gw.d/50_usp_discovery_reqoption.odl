@@ -1,0 +1,8 @@
+%populate {
+    object DHCPv4Client.Client.wan.ReqOption {
+        instance add('cpe-ReqOption-usp-discovery') {
+            parameter 'Enable' = true;
+            parameter 'Tag' = 125;
+        }
+    }
+}

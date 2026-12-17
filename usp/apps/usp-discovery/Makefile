@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=usp-discovery
 PKG_VERSION:=v0.2.0
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 PKG_LICENSE:=BSD-2-Clause-Patent
 
 PKG_SOURCE:=usp-discovery-v0.2.0.tar.gz
