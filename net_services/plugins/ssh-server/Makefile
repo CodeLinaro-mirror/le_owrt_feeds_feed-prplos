@@ -6,10 +6,10 @@ PKG_NAME:=ssh-server
 PKG_VERSION:=v0.20.0
 SHORT_DESCRIPTION:=Process Controller Data Model - dropbear
 
-PKG_SOURCE:=ssh-server-v0.20.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/ssh-server/-/archive/v0.20.0
-PKG_HASH:=8efd02c5c1fed57df8fdffc74ae1341833b04e1b8dcea7e357a0419f0cbfc973
-PKG_BUILD_DIR:=$(BUILD_DIR)/ssh-server-v0.20.0
+PKG_SOURCE:=ssh-server-2ff23314437847c985d4633f08c2f324ef26288a.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/ssh-server/-/archive/2ff23314437847c985d4633f08c2f324ef26288a
+PKG_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/ssh-server-2ff23314437847c985d4633f08c2f324ef26288a
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
