@@ -1,0 +1,15 @@
+Index: obuspa-v9.0.8/src/vendor/vendor_defs.h
+===================================================================
+--- obuspa-v9.0.8.orig/src/vendor/vendor_defs.h
++++ obuspa-v9.0.8/src/vendor/vendor_defs.h
+@@ -86,8 +86,8 @@
+ 
+ // Maximum number of bytes allowed in a UDS MTP frame payload
+ // This limits the UDS payload length as a security measure to prevent rogue controllers crashing the agent process by consuming too much memory
+-// UDS could be receiving a large response to a USP message so the default is quite large (1 megabyte)
+-#define MAX_UDS_FRAME_PAYLOAD_LEN (1024*1024)
++// UDS could be receiving a large response to a USP message (e.g. a Get on a large data model subtree) so the limit is set to 5 megabytes
++#define MAX_UDS_FRAME_PAYLOAD_LEN (5*1024*1024)
+ 
+ // Period of time (in seconds) between polling values that have value change notification enabled on them
+ #define VALUE_CHANGE_POLL_PERIOD  (15)
