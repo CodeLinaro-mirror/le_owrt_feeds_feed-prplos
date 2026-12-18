@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-sfp
-PKG_VERSION:=v0.14.0
+PKG_VERSION:=PPW-2860-sfp-dac-connector-type
 SHORT_DESCRIPTION:=TR-181 compatible plugin for SFP
 
-PKG_SOURCE:=tr181-sfp-v0.14.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-sfp/-/archive/v0.14.0
-PKG_HASH:=a1c6b204329769457aa70d2c07bd4732cb05168f47bef23bc860f63fbe28fe50
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-sfp-v0.14.0
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=PPW-2860-sfp-dac-connector-type
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-sfp.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
