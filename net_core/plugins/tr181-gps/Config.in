@@ -25,6 +25,16 @@ config AMX_TR181_GPS_RUN_AS_GROUP
     default "tr181_app"
     depends on AMX_TR181_GPS
 
+config AMX_TR181_GPS_DEVICE
+    string "The GPS UART device"
+    default ""
+    depends on AMX_TR181_GPS
+
+config AMX_TR181_GPS_BAUDRATE
+    string "The GPS UART device baud rate"
+    default ""
+    depends on AMX_TR181_GPS
+
 endmenu
 
 endif
