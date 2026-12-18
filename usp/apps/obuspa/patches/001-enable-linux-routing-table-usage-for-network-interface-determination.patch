@@ -21,10 +21,10 @@ Signed-off-by: Sandesh Mahale <sandesh.mahale@vantiva.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/vendor/vendor_defs.h b/src/vendor/vendor_defs.h
-index 4adabb919148..37d287d8914c 100755
+index 52ce5d4b4d4d..dac4581a3065 100755
 --- a/src/vendor/vendor_defs.h
 +++ b/src/vendor/vendor_defs.h
-@@ -164,7 +164,7 @@
+@@ -168,7 +168,7 @@
  // Comment out the following define if you want to let the Linux routing tables decide which network interface to use for USP connections
  // Letting the Linux routing tables decide is better for devices that can connect to the STOMP server through either
  // WiFi or ethernet, and either of these interfaces could be down at any one time
