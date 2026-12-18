@@ -8,10 +8,10 @@ Subject: [PATCH] remove add certificate support
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/vendor/vendor_defs.h b/src/vendor/vendor_defs.h
-index b2b0e3be3cf7..a111f5571ca8 100755
+index 419ec7cafd9c..09e812dd2a24 100755
 --- a/src/vendor/vendor_defs.h
 +++ b/src/vendor/vendor_defs.h
-@@ -288,7 +288,7 @@
+@@ -292,7 +292,7 @@
  
  //-----------------------------------------------------------------------------------------
  // Comment out the following line to remove the AddCertificate() and Delete() certificate support

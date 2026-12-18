@@ -8,10 +8,10 @@ Subject: [PATCH] enable_file_descriptor_passing
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/vendor/vendor_defs.h b/src/vendor/vendor_defs.h
-index a111f5571ca8..d6b041943cb6 100755
+index 09e812dd2a24..3d35035f9d6e 100755
 --- a/src/vendor/vendor_defs.h
 +++ b/src/vendor/vendor_defs.h
-@@ -247,7 +247,7 @@
+@@ -251,7 +251,7 @@
  //-----------------------------------------------------------------------------------------
  // Uncomment the following define to include file descriptor passing via the UDS MTP
  // This is experimental as it doesn't match the USP Specification for the feature being discussed
