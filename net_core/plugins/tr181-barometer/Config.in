@@ -27,17 +27,17 @@ config AMX_TR181_BAROMETER_RUN_AS_GROUP
 
 config AMX_TR181_BAROMETER_IIO_PATH
     string "IIO Path of Pressure sensor"
-    default "/sys/bus/iio/devices/iio:device0"
+    default ""
     depends on AMX_TR181_BAROMETER
 
 config AMX_TR181_BAROMETER_VERTICAL_UNCERTAINTY
     string "Vertical Uncertainty of the Pressure sensor"
-    default "2.5"
+    default ""
     depends on AMX_TR181_BAROMETER
 
 config AMX_TR181_BAROMETER_PRESSURE_ACCURACY_PA
     string "Pressure accuracy of Pressure sensor in Pa"
-    default "30"
+    default ""
     depends on AMX_TR181_BAROMETER
 
 endmenu

@@ -3,13 +3,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-barometer
-PKG_VERSION:=v0.1.0
+PKG_VERSION:=v0.1.1
 SHORT_DESCRIPTION:=tr181-barometer
 
-PKG_SOURCE:=tr181-barometer-v0.1.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-barometer/-/archive/v0.1.0
-PKG_HASH:=1a2389872638e93d5abef5064f38aff31d8b5149f4114312951348a058122fb8
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-barometer-v0.1.0
+PKG_SOURCE:=tr181-barometer-v0.1.1.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-barometer/-/archive/v0.1.1
+PKG_HASH:=7f2e711a410cb22d2637d9d12356762165d2b4f1c9e69a7c7fb532af97aa022d
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-barometer-v0.1.1
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE.BSD LICENSE.BSD
