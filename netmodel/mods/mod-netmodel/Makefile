@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mod-netmodel
-PKG_VERSION:=v0.9.0
+PKG_VERSION:=PPW-2874-netmodel-trailing-dot-setflag
 SHORT_DESCRIPTION:=Module to populate NetModel
 
-PKG_SOURCE:=mod-netmodel-v0.9.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/netmodel/modules/mod-netmodel/-/archive/v0.9.0
-PKG_HASH:=4352fdfbf7be3752cef36ddf66b9ea408f555f45bf37506724997ad0e5cdc386
-PKG_BUILD_DIR:=$(BUILD_DIR)/mod-netmodel-v0.9.0
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=PPW-2874-netmodel-trailing-dot-setflag
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/netmodel/modules/mod-netmodel.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
