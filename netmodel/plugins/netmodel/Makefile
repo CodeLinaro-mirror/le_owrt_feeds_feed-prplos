@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=netmodel
-PKG_VERSION:=v2.31.0
+PKG_VERSION:=PPW-2873-dm-dhcp-ra-multi-prefix
 SHORT_DESCRIPTION:=Network Model plugin
 
-PKG_SOURCE:=netmodel-v2.31.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/netmodel/-/archive/v2.31.0
-PKG_HASH:=bfd758b6144df0a5d4e239495f50d8d0e683c4598c899729150837c9449be581
-PKG_BUILD_DIR:=$(BUILD_DIR)/netmodel-v2.31.0
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=PPW-2873-dm-dhcp-ra-multi-prefix
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/netmodel.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
