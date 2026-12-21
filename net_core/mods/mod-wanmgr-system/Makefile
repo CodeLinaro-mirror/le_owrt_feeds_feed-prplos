@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mod-wanmgr-system
-PKG_VERSION:=v0.3.2
+PKG_VERSION:=PPW-2876-wanmgr-reboot-new-physical-type
 SHORT_DESCRIPTION:=SoC module wan-manager handles system level changes
 
-PKG_SOURCE:=mod-wanmgr-system-v0.3.2.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-wanmgr-system/-/archive/v0.3.2
-PKG_HASH:=42e0eee22df579ebdf33537f7bd04a99929720cb2067a9a2e077ad06327b886b
-PKG_BUILD_DIR:=$(BUILD_DIR)/mod-wanmgr-system-v0.3.2
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=PPW-2876-wanmgr-reboot-new-physical-type
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-wanmgr-system.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
@@ -21,7 +22,7 @@ include $(INCLUDE_DIR)/package.mk
 
 define Package/$(PKG_NAME)
   CATEGORY:=prpl Foundation
-  SUBMENU:=Other
+  SUBMENU:=Modules
   TITLE:=$(SHORT_DESCRIPTION)
   URL:=https://gitlab.com/prpl-foundation/components/core/modules/mod-wanmgr-system
   DEPENDS += +libamxc
