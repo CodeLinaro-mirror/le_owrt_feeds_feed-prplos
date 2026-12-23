@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-ipdiagnostics
-PKG_VERSION:=v0.23.1
+PKG_VERSION:=fix_PPW-2656-upload-user-agent
 SHORT_DESCRIPTION:=Speedtest plugin
 
-PKG_SOURCE:=tr181-ipdiagnostics-v0.23.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-ipdiagnostics/-/archive/v0.23.1
-PKG_HASH:=c1f3160c2f411b9695294f2298bd032b48f000ec546c0bb091128168f3f5a029
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-ipdiagnostics-v0.23.1
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=fix/PPW-2656-upload-user-agent
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-ipdiagnostics.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
