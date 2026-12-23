@@ -1,0 +1,469 @@
+From: Tarik BOUCHTAT <tarik.bouchtat_ext@softathome.com>
+Date: Tue, 22 Dec 2026
+Subject: [PATCH] obuspa: detect source IP address change for MQTT connections
+
+Problem:
+After a WAN IP address change, the obuspa MQTT client stays "Connected"
+but can no longer publish to the broker (no PUBACK). It only reconnects
+when the MQTT keep alive expires.
+
+Cause:
+Source IP address change detection exists in obuspa only for STOMP.
+Neither the obuspa MQTT MTP nor libmosquitto checks whether the local
+address of the connection is still valid.
+
+Solution:
+Make the STOMP detection mechanism generic in nu_ipaddr.c and use it
+for MQTT too. The MQTT client records its source address when it
+connects, checks it every 5 seconds, and reconnects immediately when
+the address disappears from the interface.
+
+References: PPW-1837
+
+Signed-off-by: Tarik BOUCHTAT <tarik.bouchtat_ext@softathome.com>
+---
+diff -ruN -x '*.orig' a/src/core/mqtt.c b/src/core/mqtt.c
+--- a/src/core/mqtt.c	2026-07-24 18:50:02.000000000 +0200
++++ b/src/core/mqtt.c	2026-12-23 14:38:33.708370406 +0100
+@@ -65,6 +65,7 @@
+ #include "text_utils.h"
+ #include "msg_handler.h"
+ #include "iso8601.h"
++#include "nu_ipaddr.h"
+ 
+ // Defines for MQTT Property Values
+ #define PUBLISH 0x30
+@@ -149,6 +150,8 @@
+                                 // from sending notification messages until it knows that it can receive a notification response from the Controller
+ 
+     str_vector_t  frame_trace;    // string vector in which to build up debug trace of the options for the next MQTT frame to be transmitted
++
++    nu_src_addr_t mgmt_src;       // Source IP address and network interface providing this MQTT connection
+ } mqtt_client_t;
+ 
+ #define INVALID_MOSQUITTO_MID  0   // Libmosquitto will never allocate a message_id of 0. Current code reserves that value for future use
+@@ -185,6 +188,10 @@
+ mqtt_client_t mqtt_clients[MAX_MQTT_CLIENTS];
+ static pthread_mutex_t mqtt_access_mutex;
+ 
++//------------------------------------------------------------------------------
++// Absolute time at which to next poll for a change in the source IP address of the MQTT connections
++static time_t next_mgmt_if_poll_time = 0;
++
+ //------------------------------------------------------------------------------------
+ // Macros to build up a log of the contents of the MQTT protocol aspects of a frame being sent (eg user properties)
+ #define FRAME_TRACE_CLEAR(client) if (enable_protocol_trace) { STR_VECTOR_Destroy(&client->frame_trace); }
+@@ -249,6 +256,8 @@
+ void HandleMqttReconnect(mqtt_client_t *client);
+ void HandleMqttReconnectAfterDisconnect(mqtt_client_t *client);
+ void HandleMqttDisconnect(mqtt_client_t *client);
++void RecordMqttSourceAddr(mqtt_client_t *client);
++void HandleMqttSourceIPAddrChanges(void);
+ void DisconnectIfAllSubscriptionsFailed(mqtt_client_t *client);
+ bool IsMqttBrokerUp(mqtt_client_t *client);
+ void RemoveMqttQueueItem(mqtt_client_t *client, mqtt_send_item_t *queued_msg);
+@@ -1236,6 +1245,13 @@
+     // Set a default timeout of 1 second
+     SOCKET_SET_UpdateTimeout(1*SECONDS, set);
+ 
++    // Restart any MQTT connections whose source IP address has changed (polled every SRC_ADDR_POLL_PERIOD seconds)
++    int poll_timeout;
++    if (nu_ipaddr_is_src_addr_poll_due(&next_mgmt_if_poll_time, &poll_timeout))
++    {
++        HandleMqttSourceIPAddrChanges();
++    }
++
+     // Iterate over all mqtt clients currently enabled
+     for (i = 0; i < MAX_MQTT_CLIENTS; i++)
+     {
+@@ -2045,6 +2061,7 @@
+     // Reset state variables which do not have to persist through a reconnect sequence
+     client->schedule_reconnect = kScheduledAction_Off;
+     client->schedule_close = kScheduledAction_Off;
++    nu_ipaddr_src_addr_clear(&client->mgmt_src);
+     client->disconnect_mid = INVALID_MOSQUITTO_MID;
+     USP_SAFE_FREE(client->agent_topic_from_connack);
+     client->retry_time = 0;
+@@ -2148,6 +2165,7 @@
+     USP_SAFE_FREE(client->agent_topic_from_connack);
+     client->retry_time = 0;
+     client->is_subscribed = false;
++    nu_ipaddr_src_addr_clear(&client->mgmt_src);
+ 
+     // Initialise the agent's response topic
+     // NOTE: The agent's response topic stored in response_subscription may be NULL, if not configured in Device.LocalAgent.MTP.{i}.MQTT.ResponseTopicConfigured
+@@ -2882,6 +2900,7 @@
+         }
+ 
+ 
++        RecordMqttSourceAddr(client);
+         ResetRetryCount(client);
+ 
+         MoveState(&client->state, kMqttState_Running, "Connect Callback Received");
+@@ -2989,6 +3008,7 @@
+         // Log the contents of the CONNACK frame
+         FRAME_TRACE_DUMP(client);
+ 
++        RecordMqttSourceAddr(client);
+         ResetRetryCount(client);
+ 
+         MoveState(&client->state, kMqttState_Running, "Connect Callback Received");
+@@ -3251,6 +3271,80 @@
+     }
+ }
+ 
++/*********************************************************************//**
++**
++** RecordMqttSourceAddr
++**
++** Records the source IP address and network interface used by the MQTT connection,
++** so that HandleMqttSourceIPAddrChanges() can detect if the source IP address changes
++** NOTE: If the source address cannot be determined, the connection is kept, but source IP address change detection is disabled for it
++**
++** \param   client - pointer to MQTT client
++**
++** \return  None
++**
++**************************************************************************/
++void RecordMqttSourceAddr(mqtt_client_t *client)
++{
++    int sock;
++    int err;
++
++    nu_ipaddr_src_addr_clear(&client->mgmt_src);
++
++    sock = mosquitto_socket(client->mosq);
++    if (sock == -1)
++    {
++        return;
++    }
++
++    err = nu_ipaddr_src_addr_update_from_sock_fd(&client->mgmt_src, sock);
++    if (err != USP_ERR_OK)
++    {
++        USP_LOG_Warning("%s: Unable to determine source address of MQTT client %d. Source IP address change detection disabled for this connection.", __FUNCTION__, client->conn_params.instance);
++        return;
++    }
++
++    USP_LOG_Info("Connected to MQTT broker (host=%s, port=%d) from interface=%s (%s)", client->conn_params.host, client->conn_params.port, client->mgmt_src.if_name, client->mgmt_src.ip_addr);
++}
++
++/*********************************************************************//**
++**
++** HandleMqttSourceIPAddrChanges
++**
++** Restarts all connected MQTT clients whose source IP address has changed
++** Without this, a connection whose source IP address has disappeared would only be detected as dead after the keep alive timeout
++** NOTE: If the MQTT connection failed, then it will be retried by the retry mechanism.
++**       This code does NOT detect interfaces going up and then retrying the connection
++**
++** \param   None
++**
++** \return  None
++**
++**************************************************************************/
++void HandleMqttSourceIPAddrChanges(void)
++{
++    int i;
++    mqtt_client_t *client;
++
++    for (i = 0; i < MAX_MQTT_CLIENTS; i++)
++    {
++        client = &mqtt_clients[i];
++        if ((client->conn_params.instance != INVALID) && (client->state == kMqttState_Running) &&
++            (nu_ipaddr_src_addr_has_changed(&client->mgmt_src)))
++        {
++            USP_LOG_Warning("Mgmt IP Address for interface=%s changed. Restarting MQTT client %d.", client->mgmt_src.if_name, client->conn_params.instance);
++            nu_ipaddr_src_addr_clear(&client->mgmt_src);
++
++            // HandleMqttError() abandons the current socket (libmosquitto closes it when reconnecting)
++            HandleMqttError(client, kMqttFailure_ReadWrite, "Source IP address changed");
++
++            // Reconnect immediately, rather than after the retry back-off
++            client->retry_count = 0;
++            client->retry_time = time(NULL);
++        }
++    }
++}
++
+ /*********************************************************************//**
+ **
+ ** Subscribe
+diff -ruN -x '*.orig' a/src/core/nu_ipaddr.c b/src/core/nu_ipaddr.c
+--- a/src/core/nu_ipaddr.c	2026-07-24 18:50:02.000000000 +0200
++++ b/src/core/nu_ipaddr.c	2026-12-23 14:38:33.716370416 +0100
+@@ -952,6 +952,111 @@
+ 
+ /*********************************************************************//**
+ **
++** nu_ipaddr_src_addr_clear
++**
++** Forgets the source IP address and interface of an MTP connection
++** (disables source IP address change detection for that connection)
++**
++** \param   src - pointer to source address structure to clear
++**
++** \return  None
++**
++**************************************************************************/
++void nu_ipaddr_src_addr_clear(nu_src_addr_t *src)
++{
++    src->ip_addr[0] = '\0';
++    src->if_name[0] = '\0';
++}
++
++/*********************************************************************//**
++**
++** nu_ipaddr_src_addr_update_from_sock_fd
++**
++** Records the source IP address and network interface used by a connected socket
++** This is subsequently used by nu_ipaddr_src_addr_has_changed() to detect whether the source IP address has changed
++**
++** \param   src - pointer to source address structure to fill in
++** \param   sock_fd - connected socket
++**
++** \return  USP_ERR_OK if successful
++**
++**************************************************************************/
++int nu_ipaddr_src_addr_update_from_sock_fd(nu_src_addr_t *src, int sock_fd)
++{
++    int err;
++
++    nu_ipaddr_src_addr_clear(src);
++
++    err = nu_ipaddr_get_interface_addr_from_sock_fd(sock_fd, src->ip_addr, sizeof(src->ip_addr));
++    if (err != USP_ERR_OK)
++    {
++        goto exit;
++    }
++
++    err = nu_ipaddr_get_interface_name_from_src_addr(src->ip_addr, src->if_name, sizeof(src->if_name));
++
++exit:
++    if (err != USP_ERR_OK)
++    {
++        nu_ipaddr_src_addr_clear(src);
++    }
++    return err;
++}
++
++/*********************************************************************//**
++**
++** nu_ipaddr_src_addr_has_changed
++**
++** Determines whether the source IP address recorded for an MTP connection is no longer present on its network interface
++**
++** \param   src - pointer to source address structure recorded when the connection was established
++**
++** \return  true if the source IP address has changed, false otherwise (or if no source address was recorded)
++**
++**************************************************************************/
++bool nu_ipaddr_src_addr_has_changed(nu_src_addr_t *src)
++{
++    bool has_addr = false;
++
++    if ((src->if_name[0] == '\0') || (src->ip_addr[0] == '\0'))
++    {
++        return false;
++    }
++
++    return (bool) nu_ipaddr_has_interface_addr_changed(src->if_name, src->ip_addr, &has_addr);
++}
++
++/*********************************************************************//**
++**
++** nu_ipaddr_is_src_addr_poll_due
++**
++** Rate limits polling for source IP address changes to once every SRC_ADDR_POLL_PERIOD seconds
++** Each MTP keeps its own next_poll_time (initialised to 0, so that the first call is always due)
++**
++** \param   next_poll_time - pointer to absolute time at which to next poll. Updated if the poll is due
++** \param   timeout - pointer to variable in which to return the number of seconds until the next poll
++**
++** \return  true if the caller should poll for source IP address changes now
++**
++**************************************************************************/
++bool nu_ipaddr_is_src_addr_poll_due(time_t *next_poll_time, int *timeout)
++{
++    time_t cur_time;
++
++    cur_time = time(NULL);
++    *timeout = (int)(*next_poll_time - cur_time);
++    if (*timeout > 0)
++    {
++        return false;
++    }
++
++    *timeout = SRC_ADDR_POLL_PERIOD;
++    *next_poll_time = cur_time + SRC_ADDR_POLL_PERIOD;
++    return true;
++}
++
++/*********************************************************************//**
++**
+ **  nu_ipaddr_get_ip_supported_families
+ **
+ **  Determines whether the device has any IPv4 address and any globally routable IPv6 address (on any of its interfaces)
+diff -ruN -x '*.orig' a/src/core/nu_ipaddr.h b/src/core/nu_ipaddr.h
+--- a/src/core/nu_ipaddr.h	2026-07-24 18:50:02.000000000 +0200
++++ b/src/core/nu_ipaddr.h	2026-12-23 14:38:33.716370416 +0100
+@@ -49,6 +49,8 @@
+ #include <stdio.h>
+ #include <stdbool.h>
+ #include <netinet/in.h>
++#include <net/if.h>
++#include <time.h>
+ 
+ #define IPV6_NUIPADDR 1
+ 
+@@ -74,6 +76,16 @@
+         (unsigned int)(((_addr) >> 24) & 0xff)
+ #endif
+ 
++// Source IP address and network interface used by an MTP connection (STOMP, MQTT).
++// Polled periodically, so that the connection can be restarted if the source IP address of the device changes
++typedef struct
++{
++    char ip_addr[NU_IPADDRSTRLEN];
++    char if_name[IFNAMSIZ];
++} nu_src_addr_t;
++
++#define SRC_ADDR_POLL_PERIOD 5   // Number of seconds between polls for a source IP address change
++
+ /* interface for converting nu_ipaddr_t to standard values */
+ int nu_ipaddr_get_family(const nu_ipaddr_t *addr, sa_family_t *familyp);
+ int nu_ipaddr_to_inaddr(const nu_ipaddr_t *addr, struct in_addr *p);
+@@ -96,6 +108,10 @@
+ int nu_ipaddr_get_interface_addr_from_sock_fd(int sock_fd, char *buf, int bufsiz);
+ int nu_ipaddr_get_interface_name_from_src_addr(char *src_addr, char *name, int name_len);
+ int nu_ipaddr_has_interface_addr_changed(char *dev, char *expected_addr, bool *has_addr);
++void nu_ipaddr_src_addr_clear(nu_src_addr_t *src);
++int nu_ipaddr_src_addr_update_from_sock_fd(nu_src_addr_t *src, int sock_fd);
++bool nu_ipaddr_src_addr_has_changed(nu_src_addr_t *src);
++bool nu_ipaddr_is_src_addr_poll_due(time_t *next_poll_time, int *timeout);
+ int nu_ipaddr_get_ip_supported_families(bool *ipv4_supported, bool *ipv6_supported);
+ bool nu_ipaddr_is_valid_interface(const char *dev);
+ char *tw_ulib_diags_family_to_protocol_version(int address_family);
+diff -ruN -x '*.orig' a/src/core/stomp.c b/src/core/stomp.c
+--- a/src/core/stomp.c	2026-07-24 18:50:02.000000000 +0200
++++ b/src/core/stomp.c	2026-12-23 14:38:33.716370416 +0100
+@@ -194,8 +194,7 @@
+     stomp_conn_params_t next_conn_params;  // Connection parameters to use, the next time that a reconnect occurs
+     char *next_provisionned_queue;         // Agent queue name to use, the next time that a reconnect or resubscribe occurs
+ 
+-    char mgmt_ip_addr[NU_IPADDRSTRLEN]; // IP address of device's source address providing this STOMP connection
+-    char mgmt_if_name[IFNAMSIZ];        // Name of network interface providing this STOMP connection
++    nu_src_addr_t mgmt_src;             // Source IP address and network interface providing this STOMP connection
+ 
+ 
+ } stomp_connection_t;
+@@ -1512,24 +1511,14 @@
+         sc->role_instance = ROLE_NON_SSL;
+     }
+ 
+-    // Update the address used to connect to the controller
+-    err = nu_ipaddr_get_interface_addr_from_sock_fd(sc->socket_fd, sc->mgmt_ip_addr, sizeof(sc->mgmt_ip_addr));
++    // Update the address and interface used to connect to the controller
++    err = nu_ipaddr_src_addr_update_from_sock_fd(&sc->mgmt_src, sc->socket_fd);
+     if (err != USP_ERR_OK)
+     {
+         goto exit;
+     }
+ 
+-    // Update the interface used to connect to the controller
+-    err = nu_ipaddr_get_interface_name_from_src_addr(sc->mgmt_ip_addr, sc->mgmt_if_name, sizeof(sc->mgmt_if_name));
+-    if (err != USP_ERR_OK)
+-    {
+-        goto exit;
+-    }
+-
+-#ifndef CONNECT_ONLY_OVER_WAN_INTERFACE
+-#endif
+-
+-    USP_LOG_Info("Connected to %s (host=%s, port=%d) from interface=%s", nu_ipaddr_str(&dst, buf, sizeof(buf)), sc->host, sc->port, sc->mgmt_if_name);
++    USP_LOG_Info("Connected to %s (host=%s, port=%d) from interface=%s", nu_ipaddr_str(&dst, buf, sizeof(buf)), sc->host, sc->port, sc->mgmt_src.if_name);
+ 
+     // Exit if unable to queue the initial STOMP frame for sending
+     err = StartSendingFrame_STOMP(sc);
+@@ -1599,8 +1588,7 @@
+     sc->server_heartbeat_period = 0;
+     sc->next_heartbeat_time = INVALID_TIME;
+     sc->last_received_time = INVALID_TIME;
+-    sc->mgmt_ip_addr[0] = '\0';
+-    sc->mgmt_if_name[0] = '\0';
++    nu_ipaddr_src_addr_clear(&sc->mgmt_src);
+ 
+     // Free any partially received message
+     USP_SAFE_FREE(sc->rxframe);
+@@ -3852,34 +3840,24 @@
+ **************************************************************************/
+ int UpdateMgmtInterface(void)
+ {
+-    time_t cur_time;
+     int timeout;
+-    static bool is_first_time = true; // The first time this function is called, it just sets up the IP address and next_mgmt_if_poll_time
++#ifdef CONNECT_ONLY_OVER_WAN_INTERFACE
++    static bool is_first_time = true; // The first time this function is called, it just sets up the IP address
++#endif
+ 
+     // Exit if it's not yet time to poll the IP address
+-    cur_time = time(NULL);
+-    if (is_first_time == false)
++    if (nu_ipaddr_is_src_addr_poll_due(&next_mgmt_if_poll_time, &timeout) == false)
+     {
+-        timeout = next_mgmt_if_poll_time - cur_time;
+-        if (timeout > 0)
+-        {
+-            goto exit;
+-        }
++        return timeout;
+     }
+ 
+ #ifdef CONNECT_ONLY_OVER_WAN_INTERFACE
+     UpdateWANInterface(is_first_time);
++    is_first_time = false;
+ #else
+     HandleStompSourceIPAddrChanges();
+ #endif
+ 
+-    // Set next time to poll for IP address change
+-    #define MGMT_IP_ADDR_POLL_PERIOD 5
+-    timeout = MGMT_IP_ADDR_POLL_PERIOD;
+-    next_mgmt_if_poll_time = cur_time + timeout;
+-    is_first_time = false;
+-
+-exit:
+     return timeout;
+ }
+ 
+@@ -3953,8 +3931,6 @@
+ {
+     int i;
+     stomp_connection_t *sc;
+-    bool has_changed;
+-    bool has_addr = false;
+ 
+     // Iterate over all STOMP connections, restarting any whose IP address has changed
+     // NOTE: If the STOMP connection failed, then it will be retried by the retry mechanism.
+@@ -3962,16 +3938,12 @@
+     for (i=0; i<MAX_STOMP_CONNECTIONS; i++)
+     {
+         sc = &stomp_connections[i];
+-        if ((sc->instance != INVALID) && (sc->mgmt_if_name[0] != '\0') && (sc->mgmt_ip_addr[0] != '\0'))
++        if ((sc->instance != INVALID) && (nu_ipaddr_src_addr_has_changed(&sc->mgmt_src)))
+         {
+-            has_changed = nu_ipaddr_has_interface_addr_changed(sc->mgmt_if_name, sc->mgmt_ip_addr, &has_addr);
+-            if (has_changed)
+-            {
+-                // Stop, then restart the STOMP connection
+-                USP_LOG_Warning("Mgmt IP Address for interface=%s changed. Restarting STOMP connection %d.", sc->mgmt_if_name, sc->instance);
+-                StopStompConnection(sc, DONT_PURGE_QUEUED_MESSAGES);
+-                StartStompConnection(sc);
+-            }
++            // Stop, then restart the STOMP connection
++            USP_LOG_Warning("Mgmt IP Address for interface=%s changed. Restarting STOMP connection %d.", sc->mgmt_src.if_name, sc->instance);
++            StopStompConnection(sc, DONT_PURGE_QUEUED_MESSAGES);
++            StartStompConnection(sc);
+         }
+     }
+ }
