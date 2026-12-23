@@ -11,13 +11,9 @@ config SAH_AMX_TR181_DNS
     bool "Build a tr181 compatible dns plugin"
     default y
 
-config SAH_AMX_TR181_DNS_START_ORDER
+config SAH_AMX_TR181_DNS_ORDER
     int "Start up order for the tr181 dns plugin"
     default 30
-
-config SAH_AMX_TR181_DNS_STOP_ORDER
-    int "Shutdown order for the tr181 dns plugin"
-    default 70
 
 config SAH_AMX_TR181_DNS_CELLULAR
     bool "Add the default cellular DNS.Relay.Forwarding instances"
@@ -25,11 +21,11 @@ config SAH_AMX_TR181_DNS_CELLULAR
 
 config SAH_AMX_TR181_DNS_RUN_AS_USER
     string "User will be used for the tr181-dns plugin"
-    default "unbound"
+    default "tr181_app"
 
 config SAH_AMX_TR181_DNS_RUN_AS_GROUP
     string "Group will be used for the tr181-dns plugin"
-    default "unbound"
+    default "tr181_app"
 
 endmenu
 
