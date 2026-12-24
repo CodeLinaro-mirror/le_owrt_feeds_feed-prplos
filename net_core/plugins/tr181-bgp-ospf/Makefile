@@ -1,15 +1,16 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-bgp-ospf
-PKG_VERSION:=v0.3.0
+PKG_VERSION:=PPW-2894
 PKG_RELEASE:=1
 
 SHORT_DESCRIPTION:=BGP & OSPF interface through Device.Routing. datamodel on the TR-069 and TR-369 interfaces
 
-PKG_SOURCE:=tr181-bgp-ospf-v0.3.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-bgp-ospf/-/archive/v0.3.0
-PKG_HASH:=05c8b01a5cca2a0bd88c0cf8056672e9a9fc5dd32c3f4d0905a4dcf0d4d3300b
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-bgp-ospf-v0.3.0
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-bgp-ospf.git
+PKG_SOURCE_VERSION:=PPW-2894
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
