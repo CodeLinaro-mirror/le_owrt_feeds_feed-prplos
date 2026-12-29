@@ -1,0 +1,327 @@
+--- /dev/null
++++ b/configs/binman/binman_qca_ipq96xx_tatus.dts
+@@ -0,0 +1,107 @@
++/dts-v1/;
++
++#define BINMAN_FIT_UBOOT_VERSION	PRPLOS_VERSION
++#define BINMAN_FIT_KERNEL_VERSION	PRPLOS_VERSION
++#define BINMAN_FIT_ROOTFS_VERSION	PRPLOS_VERSION
++
++/ {
++	binman {
++		multiple-images;
++		image1 {
++			filename = "u-boot.itb";
++			uboot: fit {
++				description = "U-Boot FIT";
++				version = BINMAN_FIT_UBOOT_VERSION;
++				label = "u-boot";
++				fit,external-offset = <0>;
++				images {
++					uboot {
++						description = "U-Boot for VVDN Tatus (IPQ9650 RDP488)";
++						data = /incbin/("openwrt-ipq9650-generic-norplusmmc-u-boot-rdp488.elf");
++						type = "standalone";
++						os = "U-Boot";
++						arch = "arm64";
++						compression = "none";
++						hash-1 {
++							algo = "crc32";
++						};
++					};
++				};
++				configurations {
++					default = "config-0";
++					config-0 {
++						description = "VVDN Tatus (IPQ9650 RDP488) U-Boot (norplusmmc ELF)";
++						firmware = "uboot";
++					};
++				};
++			};
++		};
++		image2 {
++			filename = "kernel.itb";
++			kernel: fit {
++				description = "Kernel FIT";
++				version = BINMAN_FIT_KERNEL_VERSION;
++				label = "kernel";
++				fit,external-offset = <0>;
++				images {
++					kernel-1 {
++						description = "ARM64 OpenWrt Linux-6.6.116";
++						data = /incbin/("tatus-Image.gz");
++						type = "kernel";
++						os = "linux";
++						arch = "arm64";
++						compression = "gzip";
++						load = <0x80000000>;
++						entry = <0x80000000>;
++						hash-1 {
++							algo = "sha256";
++						};
++					};
++					fdt-1 {
++						description = "ARM64 OpenWrt Tatus (IPQ9650 RDP488) device tree blob";
++						data = /incbin/("ipq9650-rdp488.dtb");
++						type = "flat_dt";
++						arch = "arm64";
++						compression = "none";
++						hash-1 {
++							algo = "sha256";
++						};
++					};
++				};
++				configurations {
++					default = "kernel-dtb-config";
++					kernel-dtb-config {
++						description = "VVDN Tatus Linux kernel with device tree blob";
++						kernel = "kernel-1";
++						fdt = "fdt-1";
++					};
++				};
++			};
++		};
++		image3 {
++			filename = "rootfs.itb";
++			rootfs: fit {
++				description = "Fit image for VVDN Tatus rootfs filesystem";
++				version = BINMAN_FIT_ROOTFS_VERSION;
++				label = "rootfs";
++				fit,external-offset = <0>;
++				images {
++					rootfs {
++						description = "VVDN Tatus rootfs filesystem";
++						data = /incbin/("root.squashfs");
++						hash {
++							algo = "sha256";
++						};
++					};
++				};
++				configurations {
++					default = "nominal";
++					nominal {
++						description = "VVDN Tatus rootfs";
++						rootfs = "rootfs";
++					};
++				};
++			};
++		};
++	};
++};
+--- /dev/null
++++ b/configs/swugenerator/sw-description_qca_ipq96xx_tatus
+@@ -0,0 +1,214 @@
++// SPDX-License-Identifier: BSD-2-Clause-Patent
++//
++// SPDX-FileCopyrightText: Copyright (c) 2025 SoftAtHome
++
++#define SWUGENERATOR_SWU_IMAGE_VERSION	PRPLOS_VERSION
++
++software =
++{
++    description = "Firmware update for VVDN Tatus (IPQ9650 RDP488)";
++    version = SWUGENERATOR_SWU_IMAGE_VERSION;
++    hardware-compatibility:
++    [
++        "#RE:.*"
++    ];
++    tatus = {
++        active =
++        {
++            full =
++            {
++                images =
++                (
++                    {
++                        name = "u-boot-inactive";
++                        filename = "u-boot.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "u-boot-inactive";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                    {
++                        name = "kernel-inactive";
++                        filename = "kernel.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "kernel-inactive";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                    {
++                        name = "rootfs-inactive";
++                        filename = "rootfs.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "rootfs-inactive";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                );
++                scripts =
++                (
++                    {
++                        type = "gptswap";
++                        device = "/dev/mmcblk0";
++                        properties =
++                        {
++                            swap-0 =
++                            [
++                                "kernel-active",
++                                "kernel-inactive"
++                            ];
++                            swap-1 =
++                            [
++                                "rootfs-active",
++                                "rootfs-inactive"
++                            ];
++                            swap-2 =
++                            [
++                                "u-boot-active",
++                                "u-boot-inactive"
++                            ];
++                            noinuse = "true";
++                        };
++                    },
++                    {
++                        filename = "prpl-backup.lua";
++                        type = "lua";
++                    },
++                    {
++                        filename = "prpl-enable-failover.lua";
++                        type = "lua";
++                    },
++                );
++            };
++            flash-only =
++            {
++                images =
++                (
++                    {
++                        name = "u-boot-inactive";
++                        filename = "u-boot.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "u-boot-inactive";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                    {
++                        name = "kernel-inactive";
++                        filename = "kernel.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "kernel-inactive";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                    {
++                        name = "rootfs-inactive";
++                        filename = "rootfs.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "rootfs-inactive";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                );
++                scripts =
++                (
++                    {
++                        filename = "prpl-enable-failover.lua";
++                        type = "lua";
++                    },
++                );
++            };
++        };
++        inactive =
++        {
++            full =
++            {
++                files =
++                (
++                    {
++                        name = "u-boot-active";
++                        filename = "u-boot.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "u-boot-active";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                    {
++                        name = "kernel-active";
++                        filename = "kernel.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "kernel-active";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                    {
++                        name = "rootfs-active";
++                        filename = "rootfs.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "rootfs-active";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                );
++                scripts =
++                (
++                    {
++                        filename = "prpl-backup.lua";
++                        type = "lua";
++                    },
++                    {
++                        filename = "prpl-enable-failover.lua";
++                        type = "lua";
++                    },
++                );
++            };
++            flash-only =
++            {
++                files =
++                (
++                    {
++                        name = "u-boot-active";
++                        filename = "u-boot.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "u-boot-active";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                    {
++                        name = "kernel-active";
++                        filename = "kernel.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "kernel-active";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                    {
++                        name = "rootfs-active";
++                        filename = "rootfs.itb";
++                        type = "gptpart";
++                        device = "/dev/mmcblk0";
++                        volume = "rootfs-active";
++                        noinuse = "true";
++                        installed-directly = True;
++                    },
++                );
++                scripts =
++                (
++                    {
++                        filename = "prpl-enable-failover.lua";
++                        type = "lua";
++                    },
++                );
++            };
++        };
++    };
++};
