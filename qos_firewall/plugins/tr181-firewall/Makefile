@@ -3,13 +3,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-firewall
-PKG_VERSION:=v8.22.1
+PKG_VERSION:=PPW-2901-gmap-policy-reactivate
 SHORT_DESCRIPTION:=TR181 firewall manager
 
-PKG_SOURCE:=tr181-firewall-v8.22.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall/-/archive/v8.22.1
-PKG_HASH:=00169de8469d74d520983c17d15d4345a74b50430323335e8ed00b3334df8c91
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-firewall-v8.22.1
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_VERSION:=PPW-2901-gmap-policy-reactivate
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-firewall.git
+PKG_MIRROR_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
