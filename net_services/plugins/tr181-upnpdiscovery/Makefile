@@ -3,13 +3,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tr181-upnpdiscovery
-PKG_VERSION:=v0.6.1
+PKG_VERSION:=v0.6.2
 SHORT_DESCRIPTION:=upnp discovery manager
 
-PKG_SOURCE:=tr181-upnpdiscovery-v0.6.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-upnpdiscovery/-/archive/v0.6.1
-PKG_HASH:=7f2d0c08044c7fba6ddfdd8c9f856987dbb35c50068f7dd63d2e7fcadfe0b21e
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-upnpdiscovery-v0.6.1
+PKG_SOURCE:=tr181-upnpdiscovery-v0.6.2.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-upnpdiscovery/-/archive/v0.6.2
+PKG_HASH:=1d20eca8bd8cb9738bf049b43bfa681edad42a842444a5822c02c76dc9bb1fd4
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-upnpdiscovery-v0.6.2
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
