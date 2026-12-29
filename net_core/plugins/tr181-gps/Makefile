@@ -6,10 +6,10 @@ PKG_NAME:=tr181-gps
 PKG_VERSION:=v0.1.1
 SHORT_DESCRIPTION:=tr181-gps 
 
-PKG_SOURCE:=tr181-gps-v0.1.1.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-gps/-/archive/v0.1.1
-PKG_HASH:=650e18d71947cd5e1080c0d579648bc316091c91362963c1da177eb2fe20212d
-PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-gps-v0.1.1
+PKG_SOURCE:=tr181-gps-PPW-2880.tar.gz
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/components/core/plugins/tr181-gps/-/archive/PPW-2880
+PKG_HASH:=skip
+PKG_BUILD_DIR:=$(BUILD_DIR)/tr181-gps-PPW-2880
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
